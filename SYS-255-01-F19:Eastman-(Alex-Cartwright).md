@@ -15,7 +15,7 @@
     - In the output, the first line shows the first hop to the LAN IP (10.0.5.2)
     - The next hop goes to the WAN IP (10.0.17.2)
     - The final hop reaches 192.168.4.250, which is the IP address of the website, www.champlain.edu
-* Remote Access Lab
+* <b>VSphere Remote Access Lab</b>
 
 ## Next Week's Labs coming soon...
 
