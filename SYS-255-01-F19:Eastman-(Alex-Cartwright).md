@@ -1,7 +1,7 @@
 # Tech Journal Entries:
 
-## 09/04/2019 - Lab 01 <br/>
-+ LAB01 - In this lab, we ...
+## 09/04/2019 <br/>
++ <b>LAB 01 - Virtual Firewall and Windows 10 Configuration </b>: In this lab, we ...
   - Configured a OpnSense...
   - Points of confusion / Items for research:
     - a
