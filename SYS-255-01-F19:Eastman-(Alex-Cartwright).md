@@ -3,7 +3,7 @@
 ## 09/04/2019 - Lab 01 <br/>
 + LAB01 - In this lab, we ...
   - Configured a OpnSense...
-  - Points of confusion:
+  - Points of confusion / Items for research:
     - a
     - b
     - c
