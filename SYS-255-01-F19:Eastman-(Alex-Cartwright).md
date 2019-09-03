@@ -1,5 +1,5 @@
 # Tech Journal Entries:
-
+<img src="https://media0.giphy.com/media/CO8wN7YrZ3X0Y/source.gif" width="350" /> <br/>
 ## 09/04/2019 <br/>
 + <b>LAB 01 - Virtual Firewall and Windows 10 Configuration </b>: In this lab, we ...
   - Configured a OpnSense...
