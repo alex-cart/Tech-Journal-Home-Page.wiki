@@ -1,0 +1,3 @@
+If you are seeing this, you are most likely Joe Eastman, snooping my Tech Journal. The following are links for my SYS-255-03 Tech Journal:
++ [Tech Journal Home](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-F19-Home) that lists notes for each of my labs.
++ [Tech Journal Glossary](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary) that lists any points for research from the labs.
