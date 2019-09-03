@@ -4,9 +4,9 @@
 + <b>LAB 01 - Virtual Firewall and Windows 10 Configuration </b>: In this lab, we ...
   - Configured a OpnSense...
   - Items for research:
-    - OpnSense Software
-    - Interface
-    - Upstream Gateway
+    - [OpnSense](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Index#opnsense)
+    - [Interface](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Index#interface)
+    - [Upstream Gateway](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Index#upstream-gateway)
   - Other Notes: Using tracert to trace the hops between connections: 
     - ><b> tracert -h 3 www.champlain.edu </b>
     - <b> tracert </b> command shows the hops that a connection needs to make to reach the destination.
