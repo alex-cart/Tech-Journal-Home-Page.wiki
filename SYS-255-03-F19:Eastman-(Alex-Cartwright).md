@@ -3,10 +3,10 @@
 ## 09/04/2019 <br/>
 + <b>LAB 01 - Virtual Firewall and Windows 10 Configuration </b>: In this lab, we ...
   - Configured a OpnSense...
-  - Points of confusion / Items for research:
-    - a
-    - b
-    - c
+  - Items for research:
+    - OpnSense Software
+    - Interface
+    - Upstream Gateway
   - Other Notes: Using tracert to trace the hops between connections: 
     - ><b> tracert -h 3 www.champlain.edu </b>
     - <b> tracert </b> command shows the hops that a connection needs to make to reach the destination.
@@ -15,7 +15,10 @@
     - In the output, the first line shows the first hop to the LAN IP (10.0.5.2)
     - The next hop goes to the WAN IP (10.0.17.2)
     - The final hop reaches 192.168.4.250, which is the IP address of the website, www.champlain.edu
-* <b>VSphere Remote Access Lab</b>
++ <b>VSphere Remote Access Lab</b>
+  - In this lab, we used Champlain's ViewPortal to access Remote Student VDI Instance, then accessed VCenter to have access to VMs for class from remote desktops. From here, we may access Virtual Machines, such as fw01 (firewall through OpnSense) and wks01 (Windows 10 workstation)
+  - Items for Research:
+    - none
 
 ## Next Week's Labs coming soon...
 
