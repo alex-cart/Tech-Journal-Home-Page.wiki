@@ -1,5 +1,5 @@
 # Tech Journal Entries:
-<img src="https://media0.giphy.com/media/CO8wN7YrZ3X0Y/source.gif" width="350" /> <br/>
+<img src="https://media0.giphy.com/media/CO8wN7YrZ3X0Y/source.gif" width="1000" height="300" /> <br/>
 ## 09/04/2019 <br/>
 + <b>LAB 01 - Virtual Firewall and Windows 10 Configuration </b>: 
   - In this lab, we configured a OpnSense firewall on a VSphere Virtual Machine; using this, we were able to isolate the machine to having its own IP in the LAN; then we were able to configure a Windows 10 Workstation (wks01) to communicate outside the LAN using a WAN. The firewall was set up intermediary to act as a gateway from a host machine to the WAN.
