@@ -20,5 +20,12 @@
   - Items for Research:
     - none
 
-## Next Week's Labs coming soon...
+## 09/11/2019 <br/>
++ <b>LAB 02 - DNS and the ADDS Roles
++ <b>A Deeper look into DNS
+create at least 3 independent entries this week. 
+
+Deliverable 1 - 3
+
+Provide 3 links to the new Wiki Pages within a CANVAS text entry
 
