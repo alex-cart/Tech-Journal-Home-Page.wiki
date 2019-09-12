@@ -22,7 +22,7 @@
 
 ## 09/11/2019 <br/>
 + <b>LAB 02 - DNS and the ADDS Roles
-  - In this lab
+  - In this lab, we added the VM machines (ad01, fw01, and wks01) into a domain, then created a forest through which the domain, the machines, and all their users were connected. We created an Active Directory that worked with the DNS server in order to reach the hosts using both the hostnames and the IP addresses associated in order to optimize communications between machines. From the Windows Server virtual machine, we hosted an Active Directory that provided domain names and other Active Directory services and maintenance to the entire network.
   - Items for Research:
     - [Active Directory](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#activedirectory)
     - [Domain](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#domain)
