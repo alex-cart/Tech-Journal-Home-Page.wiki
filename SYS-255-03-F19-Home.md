@@ -37,6 +37,7 @@
     - Then, we tested connectivity between the CentOS VM and external addresses through the ping command, which worked. In order to be able to ping between machines in the network, we needed to incorporate an A and a PTR record for the DHCP01 machine through the AD01 machine. After this step, we were able to ping to and from the DHCP01 CentOS machine.
     - We also tested the functionality of SSH from the Windows AD01 machine into the CentOS DHCP01 machine using the "ssh" command, specifying the user and hostname of the DHCP01 machine ("ssh alexandra@dhcp01-alexandra").
     - With our access through SSH, we can view and potentially modify files inside the CentOS computer, such as the .bash_history file to view previously run commands.
+      - Open AD01 VM, open powershell, type `ssh alexandra@dhcp01-alexandra` -- ssh [username]@[hostname/IP]
   - Items for research:
     - [Wheel Group](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#wheel-group)
     - [SSH](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#ssh)
