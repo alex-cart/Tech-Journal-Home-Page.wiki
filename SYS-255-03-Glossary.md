@@ -34,3 +34,17 @@
 + ### Root
   - The Root (in terms of Linux) is the user/account on a Linux machine that has access and ability to run any and all commands on the machine. A user with root access or root privilege has absolute power over the OS, including granting or altering privileges of other users. <i>Also, the top-level directory of Linux OS is also called the "root" because it is the top of the subdirectory tree below it.</i>
   - In LAB03, we granted a user of CentOS to be part of the Wheel group (see above for explanation). In this case, we need root access to grant privileges to the user by logging into the Root user and adding the user to Wheel Group. Then, once the user is part of the Wheel Group, they are granted access to administrative rights, similar to the root.
++ ### Static IP
+  - A static IP is a IP address that remains static, or the same, without being automatically assigned or reassigned to a network.
+  - In LAB03, we needed to assign a static IP to the CentOS Linux Machine.
+  - To set up a static IP on Linux:
+    - View the current IP configuration with `ifconfig`. Under the first adapter heading (ens192), find "inet" -- the address that follows (if present) is the IP address
+    - Change directory to /etc/sysconfig/network-scripts, then edit the <b>ifcfg-ens192</b> file (with nano, vim, or vi) to include the following values (where IPADDR field is the IP you want to statically assign to it) (`cd /etc/sysconfic/network-scripts` > `nano ifcfg-ens192`):
+      - `BOOTPROTO=none`
+      - `ONBOOT=yes`
+      - `IPADDR=10.0.5.3`
+      - `PREFIX=24`
+      - `GATEWAY=10.0.5.2`
+      - `DNS1=10.0.5.5`
+      - `DOMAIN=example.local`
+    - Restart the network using the command `systemctl restart network`
