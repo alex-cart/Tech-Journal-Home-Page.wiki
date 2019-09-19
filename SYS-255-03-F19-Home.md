@@ -38,6 +38,6 @@
     - We also tested the functionality of SSH from the Windows AD01 machine into the CentOS DHCP01 machine using the "ssh" command, specifying the user and hostname of the DHCP01 machine ("ssh alexandra@dhcp01-alexandra").
     - With our access through SSH, we can view and potentially modify files inside the CentOS computer, such as the .bash_history file to view previously run commands.
   - Items for research:
-    - [Wheel Group](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#wheelgroup)
+    - [Wheel Group](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#wheel-group)
     - [SSH](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#ssh)
     - [Root](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#root)
