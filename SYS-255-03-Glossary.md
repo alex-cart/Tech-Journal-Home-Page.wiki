@@ -19,3 +19,15 @@
 + ### PTR Record
   - The PTR (Pointer) Record configures reverse lookups for DNS (Reverse DNS), such as for resolving IP addresses to hostnames. PTR Records work in conjunction with A records as they do the reverse work of each other.
   - In LAB02, we connected a PTR record between the firewall machine (fw01) and the Active Directory so that the AD and the workstation would be able to ping the firewall from the IP address and have the hostname be returned.
++ ### Wheel Group
+  - Adding a user to the Wheel group in Linux (CentOS) gives them administrative access to use command modifiers such as "sudo." These people can also be called "sudoers"
+  - To add a user (charles) to the wheel group:
+    - Log in to root user
+    - Create a user (optional): `adduser charles`
+    - Give the user a password (optional): `passwd charles` (then press enter, enter and confirm password) 
+    - Add user into wheel group: `usermod -aG wheel charles`
+    - charles now may use "sudo" and "su"
+  - In LAB03, we needed to add a user of the CentOS VM to the "wheel" group in order to give him access to files in the /etc/ directory for modification and access.
++ ### SSH
+
++ ### Root
