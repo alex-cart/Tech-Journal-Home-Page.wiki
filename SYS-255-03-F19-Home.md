@@ -33,7 +33,7 @@
 ## 09/18/2019
 + <b>LAB 03 - Linux </b>
   - In this lab, we connected both Linux and Windows machines to a network to create a heterogeneous environment. We introduced CentOS into our domain and worked to be able to manage it under the Domain Controller/Domain Admin's control.
-    - First, we configured the CentOS DHCP machine to connect to the same network as our other VMs with a new IP Address. We assigned its DNS to be the address of our Active Directory and the Gateway to that of the Firewall VM, as well as the domain to be "alexandra.local," the domain name of the domain.
+    - First, we configured the CentOS DHCP machine to connect to the same network as our other VMs with a new static IP Address (see [Glossary](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#static-ip)). We assigned its DNS to be the address of our Active Directory and the Gateway to that of the Firewall VM, as well as the domain to be "alexandra.local," the domain name of the domain.
     - Then, we tested connectivity between the CentOS VM and external addresses through the ping command, which worked. In order to be able to ping between machines in the network, we needed to incorporate an A and a PTR record for the DHCP01 machine through the AD01 machine. After this step, we were able to ping to and from the DHCP01 CentOS machine.
     - We also tested the functionality of SSH from the Windows AD01 machine into the CentOS DHCP01 machine using the "ssh" command, specifying the user and hostname of the DHCP01 machine ("ssh alexandra@dhcp01-alexandra").
     - With our access through SSH, we can view and potentially modify files inside the CentOS computer, such as the .bash_history file to view previously run commands.
@@ -41,3 +41,4 @@
     - [Wheel Group](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#wheel-group)
     - [SSH](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#ssh)
     - [Root](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#root)
+    - [Set a Static IP](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#static-ip)
