@@ -43,3 +43,17 @@
     - [SSH](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#ssh)
     - [Root](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#root)
     - [Set a Static IP](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#static-ip)
+
+## 09/25/2019
++ <b>LAB 04 - DHCP</b>
+  - In this lab, we used DHCP to assign IPs to machines dynamically.
++ <b>Securing SSH Assignment</b>
+  - How to disable root login of Linux machine:
+    - edit the /etc/ssh/ssdh_config file (```vi /etc/ssh/sshd_config```)
+    - find "```#PermitRootLogin yes```" under "#Authentication"
+    - change it to "PermitRootLogin no" by removing the comment and changing <b>yes</b> to <b>no</b>
+    - save it by exiting (Esc) then write+quit (:wq)
+    - start the SSH process by using command: ```systemctl restart sshd```
+  - Items for Research:
+    - SSH Login
+    - 
