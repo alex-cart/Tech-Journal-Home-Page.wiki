@@ -31,6 +31,13 @@
 + ### SSH
   - SSH (Secure Shell) is a protocol that allows users to access other machines remotely and access certain utilities from the terminal. Typically, it is used by system administrators to gain access to other machines on the network if the network or machine is configured in such a way that allows SSH connections to move, modify, or create files. Windows 10 comes with a preconfigured SSH utility, whereas other machines may need to use a program application such as PuTTy. By default, it listens on Port 22.
   - In LAB03, we used SSH to test connectivity between two machines (Windows 10 to CentOS) and access the .bash_history file to access the history of commands run by CentOS. The .bash_history folder is important file that may be dangerous if an attacker gains access to it because they may view and collect sensitive information ran by the user before the SSH connection.
+  - In LAB04, we...
+  - How to disable root login of Linux machine:
+    - edit the /etc/ssh/ssdh_config file (```vi /etc/ssh/sshd_config```)
+    - find "```#PermitRootLogin yes```" under "#Authentication"
+    - change it to "PermitRootLogin no" by removing the comment and changing <b>yes</b> to <b>no</b>
+    - save it by exiting (Esc) then write+quit (:wq)
+    - start the SSH process by using command: ```systemctl restart sshd```
 + ### Root
   - The Root (in terms of Linux) is the user/account on a Linux machine that has access and ability to run any and all commands on the machine. A user with root access or root privilege has absolute power over the OS, including granting or altering privileges of other users. <i>Also, the top-level directory of Linux OS is also called the "root" because it is the top of the subdirectory tree below it.</i>
   - In LAB03, we granted a user of CentOS to be part of the Wheel group (see above for explanation). In this case, we need root access to grant privileges to the user by logging into the Root user and adding the user to Wheel Group. Then, once the user is part of the Wheel Group, they are granted access to administrative rights, similar to the root.
