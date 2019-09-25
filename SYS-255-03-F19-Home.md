@@ -46,14 +46,31 @@
 
 ## 09/25/2019
 + <b>LAB 04 - DHCP</b>
-  - In this lab, we used DHCP to assign IPs to machines dynamically.
-+ <b>Securing SSH Assignment</b>
+  - In this lab, we used DHCP to assign IPs to machines dynamically. To do so, we first need to configure the DHCP services through a config file, <i>/etc/dhcp/dhcpd.conf</i> from the dhcp01 machine to include a section for the subnet information. This includes indicating the router (10.0.5.2), the subnet mask (255.255.255.0), the domain name (alexandra.local), and the domain name server (10.0.5.5), with the host range from 10.0.5.100 to 10.0.5.150. Any configurations done to change DHCP require that DHCP services get restarted, using "systemctl start dhcpd" then "systemctl enable dhcpd" to re-enable it. We also configured the DHCP machine to allow ICMP and SSH requests via enabling the firewall (firewall-cmd --list-all ; firewall-cmd --add-service=dhcp --permanent ; firewall-cmd --reload ; firewall-cmd --list-all). Finally, we need to connect the Windows10 machine to the DHCP server so that the DHCP can dynamically assign it its IP address. If all is configured correctly, then it will work when calling ipconfig.
+  - Items for Research:
+    - [SSH Login](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-03-Glossary#ssh)
+    
++ ### <b>Securing SSH Assignment</b>
   - How to disable root login of Linux machine:
     - edit the /etc/ssh/ssdh_config file (```vi /etc/ssh/sshd_config```)
     - find "```#PermitRootLogin yes```" under "#Authentication"
     - change it to "PermitRootLogin no" by removing the comment and changing <b>yes</b> to <b>no</b>
     - save it by exiting (Esc) then write+quit (:wq)
     - start the SSH process by using command: ```systemctl restart sshd```
-  - Items for Research:
-    - SSH Login
-    - 
+
++ ### <b>Linux Permissions</b>
+  - To create user:
+    - ```useradd alex```
+  - To add a password:
+    - ```passwd alex```
+  - To create group:
+    - ```groupadd *groupname*```
+  - To put a user in a group:
+    - ```usermod -aG *groupname* alex```
+  - Change folder's owner group
+    - ```chgrp *groupname* /filepath```
+  - To change permissions:
+    - ```chmod u+rwx,g+rwx,o-rwx /filepath```
+    - u = user, g = group, o = other; (+) adds permissions, (-) removes permissions; filename can be file or directory
+  - To change owner of a file/directory:
+    - ```chown alex /filepath```
