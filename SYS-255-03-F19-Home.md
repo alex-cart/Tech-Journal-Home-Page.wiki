@@ -72,5 +72,7 @@
   - To change permissions:
     - ```chmod u+rwx,g+rwx,o-rwx /filepath```
     - u = user, g = group, o = other; (+) adds permissions, (-) removes permissions; filename can be file or directory
+    - `chmod 777`
+    - u/g/o : 4=read, 2=write, 1=execute
   - To change owner of a file/directory:
     - ```chown alex /filepath```
