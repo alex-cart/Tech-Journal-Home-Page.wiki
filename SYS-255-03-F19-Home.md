@@ -69,7 +69,8 @@
     - ```usermod -aG *groupname* alex```
   - Change folder's owner group
     - ```chgrp *groupname* /filepath```
-  - To change permissions:
+  - To change permissions: <br/>
+<img src="https://media0.giphy.com/media/3otPoIohp3elV46VEY/giphy.gif" width="300"  /> <br/>
     - ```chmod u+rwx,g+rwx,o-rwx /filepath```
     - u = user, g = group, o = other; (+) adds permissions, (-) removes permissions; filename can be file or directory
     - `chmod 777`
