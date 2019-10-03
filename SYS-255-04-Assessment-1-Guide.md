@@ -39,7 +39,6 @@
       * DG: 10.0.5.2
       * Preferred DNS: 10.0.5.2
     * rename the hostname to wks01-yourname (may need to restart)
-
 7. Navigate to fw01's IP LAN IP address through web browser … 10.0.5.2
     * Use the same password you used when logging into the OpnSense console
     * The following are screens where you need to change the default.
@@ -50,8 +49,8 @@
         * RFC1918 Networks:  Uncheck "Block private networks from entering via WAN"
       * System Wizard:  Set Root Password
         * Up to you.  If you set it you need to remember it.
-8. test… you should now be able to ping fw01 to champlain.edu through option 8
-9. test… workstation should also be able to ping to the internet
+8. test… you should now be able to ping fw01 to champlain.edu through option 8 <b> <i>Deliverable 3</b> </i>
+9. test… workstation should also be able to ping to the internet <b> <i> Deliverable 1 </i> </b>
 ## LAB 02
 10. Server 2019 set Network adapter 1 to be LAN
 11. Skip the product key, windows will continue without it
@@ -93,9 +92,11 @@
 21. Preparing wks01 to join yourname.local
     * Set ws01’s DNS to 10.0.5.5 under the IPv4 properties
 22. Joining wks01 to the domain
-    * Change the hostname to wks01-yourname
+    * Control Panel > System and Security > System > ... Change hostname: wks01-yourname and Domain: yourname
     * When prompted for an admin password use the one you created on ad01
-    * Restart wks01
+    * Restart the wks01
+    * On AD01, find Active Directory Users and Computers ... find the WKS01 computer in > Computers, find the new users in > Users
+  + Login to WKS01 normal user, open Powershell to do nslookup on the IPs of other machines <b> <i>Deliverable 2</i></b>
 ## LAB 03
 23. In Vsphere environment, configure CentOS/dhcp01 to use LAN-yourname
     * Default root password for CentOS is root/Ch@mpl@1n!19
@@ -116,17 +117,18 @@
     * passwd nameofuser > enter password
     * usermod -aG wheel nameofuser
     * test…. should be able to ping google, ad02-yourname, fw02-yourname,
+    * should be able to ping dhcp01-yourname
 26. Add an A and PTR record for dhcp01 to DNS config on ad01
     * In the AD01 machine…
     * Go to DNS Manager > DNS > ad01-yourname.yourname.local > Forward Lookup Zones > yourname.local > Right-click, New Host (A or AAAA)
-    * add new host dhcp02-yourname, IP address 10.0.5.3, “create associated pointer (PTR) record”
+    * add new host dhcp02-yourname, IP address 10.0.5.3, “create associated pointer (PTR) record” <b><i>Deliverable 7</i></b>
     * test… ping from wks01 to dhcp02-yourname
 27. test… SSH into yourname@dhcp01-yourname (ssh yourname@dhcp01-yourname)
 ## LAB 04
 28. SSH from ad01 into dhcp01 (ssh yourname@dhcp01-yourname)
 29. Install dhcp
-30. sudo yum install dhcp
-    * Configure dhcp
+    * `sudo yum install dhcp`
+30. Configure dhcp
     * Enter root (root@dhcp01-yourname): sudo -i
     * Edit configuration: nano/vim `/etc/dhcp/dhcpd.conf`
       * Add the following section to the end of the file:
@@ -148,15 +150,17 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
     * `firewall-cmd --add-service=dhcp --permanent`
     * `firewall-cmd --reload`
     * `firewall-cmd --list-all`
-34. Reconfigure networking on WKS01 to use dynamic addressing
+34. Loginto WKS01...Reconfigure networking on WKS01 to use dynamic addressing
     * Open Ethernet Properties > IPv4 Properties
       * Check, “Obtain an IP address automatically”
       * Check, “Obtain DNS server address automatically”
       * make sure to close all the windows in order for it to apply
-35. Release current DHCP and renew it
+35. WKS01 - Release current DHCP and renew it
     * `ipconfig /release`
     * `ipconfig /renew`
-## Linux File Permissions Assignment
+    * `ipconfig /all` <b><i> Deliverable 6</i></b>
+    * DHCP: login to user, get to root (`sudo -i`), `nslookup 10.0.5.6`, `cat /var/log/messages | grep -i wks`<b><i>Deliverable 5</i></b>
+## Linux File Permissions Assignment <probably doesn't need to be done>
 36. Key:
     * To create user:
       * `useradd username`
@@ -180,7 +184,7 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
     * bob should be in marketing and accounting group
     * alice should be in management and accounting group
     * charlie should not be in any group
-## Securing SSH Assignment
+## Securing SSH Assignment <probably doesn't need to be done>
 38. How to disable root login of Linux machine:
     * edit the /etc/ssh/ssdh_config file (vim /etc/ssh/sshd_config)
     * find "#PermitRootLogin yes" under "#Authentication", change it to "PermitRootLogin no" by removing the comment and changing yes to no
@@ -198,5 +202,5 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 44. Add the custom desktop group and  domain computers to the security filter and remove authenticated users
 45. Domain Computers -> Delegation->Advanced(Uncheck Apply Group Policy, Select Deny)
 46. Select edit on the sys255-desktop policy <br/>
-~47. Its done, cocktail party~
+~47. Its done; cocktail party~
 
