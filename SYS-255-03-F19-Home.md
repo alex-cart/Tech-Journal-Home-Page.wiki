@@ -77,3 +77,60 @@
     - u/g/o : 4=read, 2=write, 1=execute
   - To change owner of a file/directory:
     - ```chown alex /filepath```
+## 10/2/2019
++ ### <b>Ass</b>essment Ⅎnɔʞsɥᴉʇ
+  - [Here is link to my guide](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SYS-255-04-Assessment-1-Guide)
+  - Quick Resources:  
+    - [LAB 01 - Win10 config](https://docs.google.com/document/d/1-XcJ2gEjgBkTEluPB4NYKCjHchag2m1UZANIAqLSLMU/edit)
+    - [LAB 02 - Server 2019, ADDS, DNS](https://docs.google.com/document/d/1p_SAaRlDF_noFukhFArUedUR1bblM1nifSaRPDSG1tY/edit)
+    - [LAB 03 - Linux Config](https://docs.google.com/document/d/125Ow1J6dk_h_MnZB4vrpCgLh4LokoBaU-RCKISzvHsY/edit)
+    - [LAB 04 - DHCP](https://docs.google.com/document/d/1xNNudD7ch0pSXqaX4MQz4uvHGico4nzwpXnDekzWbws/edit)
+    - [LAB 05 - ADDS/GP](https://docs.google.com/document/d/1x9crY4B8ykKc1JTd3JYN8G-cKPt9YJsb_GH1wrTxhoo/edit)
+  - Assessment Guidelines:
+    - Configure a firewall
+    - Domain Controller -- configure ADDS
+    - DHCP Server
+    - Join a workstation to the domain and network via DHCP
+  - Tips:
+    - Allow RFC 1918 on OpnSense after configuration
+    - DHCP and ADDS  can be build in parallel
+    - In all cases, the netmask is 255.255.255.0
+    - 10.0.5.x/24 nmtui
+    - systemctl restart service
+    - firewall-cmd permanent and reload
+    - vSphere Network Adapters
+    - Close all windows ip configuration windows for changes to take effect
+    - PTR records, refresh the page
+  - Criteria:
+    1. (4 Points) whoami, ipconfig, tracert
+        - On WKS02 Using powershell or cmd.exe, provide screenshots similar to the one below that shows: 
+          * `whoami` <b>(1 Point)</b> looking for a named domain user account 
+          * `ipconfig /all` <b>(2 Points)</b> looking for DHCP provided ip in the 150-200 range, correct gateway, dns, domain as well as a properly named host 
+          * `tracert -h 3 champlain.edu` <b>(1 Point)</b> looking for first three hops through your LAN default gateway, the SYS255 default gateway and the CYBER.LOCAL default gateway 
+    2. (4 Points) nslookup
+        - Provide a screenshot that shows a nslookup/PTR lookup of the following IP addresses from WKSO2 (4 points): 
+          - 10.0.5.2
+          - 10.0.5.4
+          - 10.0.5.6 
+        - Looking for appropriately named A records. Server should not be "unknown" 
+    3. (2 Points) champlain.edu
+        -  Provide a screenshot showing a browsing session between wks02 and champlain.edu, make sure to grab the wks02 banner for screenshot 
+    4. (3 Points) Get-ADComputer, Get-ADGroup
+        - On ADO2, as the named domain admin, provide the output of the following commands: 
+          - `Get-ADComputer -Filter "*"` <b>(2 points)</b> - Looking for ad02 and wks02 and you better be logged in as a named administrative user. 
+          - `Get-ADGroup` <b>(1 points)</b> Looking for the named admin and user. 
+Use the following Powershell commands: `Get-ADGroup - Identity "Domain Users" - Property member`, `Get-ADGroup -Identity "Domain Admin" - Property member` 
+    5. (5 Points) sudo -1, nslookup, messages
+        - On DHCPO2, provide a screenshot (with vSphere dhcp02 banner) showing the following: login as a named user and 
+          - `sudo -i` to root (2 points) 
+          - `nslookup 10.0.5.6` (1 point) 
+          - `cat /var/log/messages | grep -i wks` - (2 points) looking for indications that WKS02 received an IP address from DHCP02
+    6. (2 Points) 10.0.3.33 & DHCP
+        - Re-configure DHCPO2 to have the IP address of: 10.0.5.33 Make sure you update the A and PTR records for DHCP02 IP in DNS on WKS02, release and renew your ip address 
+          - `ipconfig /release`
+          - `ipconfig /renew`
+        - Provide a screenshot that similar to the one below that shows `ipconfig /all` looking for a new DHCP server as well as a valid IP address
+    7. (1 Point) PTR
+        - On WKS02, run an nslookup 10.0.5.33. Looking for indications that you adjusted the PTR and A records for dhcp02. Provide a screenshot similar to the following:
+
+
