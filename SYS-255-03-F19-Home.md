@@ -131,6 +131,26 @@ Use the following Powershell commands: `Get-ADGroup - Identity "Domain Users" - 
           - `ipconfig /renew`
         - Provide a screenshot that similar to the one below that shows `ipconfig /all` looking for a new DHCP server as well as a valid IP address
     7. (1 Point) PTR
-        - On WKS02, run an nslookup 10.0.5.33. Looking for indications that you adjusted the PTR and A records for dhcp02. Provide a screenshot similar to the following:
+        - On WKS02, run an nslookup 10.0.5.33. Looking for indications that you adjusted the PTR and A records for dhcp02. 
 
+## 10/15/2019
+ + ### <b> LAB 06 - Server Core / Remote Administrator Tools </b>
+    - How to allow users to log in (I've been having trouble with this)
+      - So if you create a user in AD under <i>Active Directory Users and Computers</i> > SYS255 OU > Users, and apply the users as domain users, you <i>should</i> be able to log into these accounts from any computer in the domain... however this may not happen by default
+      - To fix this, go into Group Policy editor
+      - Domain > Group Policy Objects > Default Domain Controller Policy > right-click > Edit
+      - Computer Configuration > Policies > Windows Settings > Security Settings
+      - Local Policies > User Rights Assignment > <i>Allow Log on Locally</i>
+      - Add User or Group > add users to this policy
+    - How to create a mapped drive using Group Policies through Active Directory
+      - Open Group Policy Management
+      - Right-click on the domain, <i>Create new GPO in this domain </i>.... name it something ("Mapped Drives")
+      - Right-click on the GPO you just created, select <i>Edit</i>
+      - User Configuration > Preferences > Windows Settings > Drive Maps > <i>right-click</i> > New... Mapped Drive
+[![](https://drive.google.com/uc?export=view&id=1_nQROMf_5EiyY0BCa5I0eGWN1FwVSlgs)](https://drive.google.com/uc?export=view&id=1_nQROMf_5EiyY0BCa5I0eGWN1FwVSlgs)
+    - Make this mapped drive only apply to a User Group
+      - Common tab > Select "Run in logged-on user's security context" and "Item-level targeting"
+      - Targeting... > New Item > Security Group > Group: ALEXANDRA\Sales-Users > Check "User in group"
+      - Okay... back to New Drive Properties... Apply Okay
+    - Restart the target machines (WKS02) 
 
