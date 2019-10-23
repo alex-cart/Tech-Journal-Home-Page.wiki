@@ -188,16 +188,20 @@ How to edit and push information from Linux machine to your GitHub repository.
   * login
 
 #### To edit the repo you already made:
+* Reinitialize the repo
+  * `git init`
 * Make the edit... for example, edit the README.md
   * `echo "this is a change" >> README.md`
+  * check that the `git status` lists the modification. Take note of the branch, <i>"On branch <b>BRANCHNAME </b>"</i>
 * Add the changed file(s)
   * `git add README.md`
 * Add a commit to the new edit
   * `git commit -m "A spicey update to README.md"`
-  * Again, you should get a message that says "<i>[master xxxxxxx] A spicey update to README.md \n x files changed, x insertions(+)</i>...."
-* Make a new branch
-  * `git checkout -b BRANCHNAME`
+  * Again, you should get a message that says "<i>[BRANCHNAME xxxxxxx] A spicey update to README.md \n x files changed, x insertions(+)</i>...."
+* Switch to the branch
+  * `git checkout BRANCHNAME`
 * Push it
-  * `git push -u origin master`
+  * `git push -u origin BRANCHNAME`
   * login
   * You should now see a message saying, "<i>Counting objects: x, done. \n Compressing objects: 100% (x/x), done..."</i>
+* You need to accept the branch merge from GitHub website
