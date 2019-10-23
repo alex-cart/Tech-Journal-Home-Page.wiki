@@ -153,4 +153,51 @@ Use the following Powershell commands: `Get-ADGroup - Identity "Domain Users" - 
       - Targeting... > New Item > Security Group > Group: ALEXANDRA\Sales-Users > Check "User in group"
       - Okay... back to New Drive Properties... Apply Okay
     - Restart the target machines (WKS02) 
+## 10/23/2019
+### LAB07 - File Transfer
+How to edit and push information from Linux machine to your GitHub repository.
 
+#### A new Repository:
+* Create a new Repo on GitHub
+* Install Git on Linux machine
+  * `sudo apt install git-all` ... it will take a while
+* Clone the package
+  * `git clone URL` where URL = URL given on software's GIT Page if applicable
+* Create Local repository
+  * `mkdir ~/REPONAME ; cd ~/REPONAME`
+* Create new files if you want... for example, a readme. If you save it as README.md, it will be the file to automatically open at the homepage of the Repository
+  * `git add README.md`
+  * `echo "Welcome to my badass Repository" >> README.md`
+  * `git commit -m "first commit"`
+  * `git remote add origin git@github.com:alex-cart/Tech-Journal-Home-Page.git`
+  * `git push -u origin master`
+* Check the status of how updated the current repo is
+  * `git status`
+  * You will see something like: <b>"     new file: README.md"</b>... this means that there is a new file in the local repo that hasn't been pushed to the github repo
+* Configure your account
+  * `git config --global user.email YOUREMAIL`
+  * `git config --global user.name "FULL NAME"`... as seen on GitHub
+* Create a commit... <i> a record of the files you've changed... <b> it is necessary </b></i>
+  * `git commit -m "Here is my important commit"`
+  * <i>You should get a message like "[master (root-commit) xxxxxxx] Here is my important commit \n x files changed, x insertions(+), x deletions(-) \n create mode xxxxxx file.txt"
+* Create a new branch to push it to GitHub
+  * `git checkout -b BRANCHNAME`
+* Push the data from our local repo
+  * `git remote add origin URL` where URL is the URL of the new repo you made in GitHub
+  * `git push -u origin master`
+  * login
+
+#### To edit the repo you already made:
+* Make the edit... for example, edit the README.md
+  * `echo "this is a change" >> README.md`
+* Add the changed file(s)
+  * `git add README.md`
+* Add a commit to the new edit
+  * `git commit -m "A spicey update to README.md"`
+  * Again, you should get a message that says "<i>[master xxxxxxx] A spicey update to README.md \n x files changed, x insertions(+)</i>...."
+* Make a new branch
+  * `git checkout -b BRANCHNAME`
+* Push it
+  * `git push -u origin master`
+  * login
+  * You should now see a message saying, "<i>Counting objects: x, done. \n Compressing objects: 100% (x/x), done..."</i>
