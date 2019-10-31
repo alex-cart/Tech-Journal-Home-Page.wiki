@@ -208,7 +208,23 @@ How to edit and push information from Linux machine to your GitHub repository.
 
 ## 10/30/2019
 ### LAB08 - Apache Lab
-* 
+* In this lab, we set up web01 CentOS 7 machine to access its web client through HTTP and HTTPS by other machines on the network and to be part of the domain we set up (alexandra.local). Using php, we were able to access the machine's web page by entering its hostname in a web browser and present a custom webpage. We also configured its membership in the alexandra.local domain using realm utility.
+* #### <b>How to join Linux machine to a Windows Active Directory Domain </b>
+  + <i>Make sure that the Linux machine is in the same time-zone as the AD machine </i>
+  + Use the command: `realm join --user=alex.cartwright-adm@alexandra.local alexandra.local` to join the domain
+    - `realm join --user=[domain-admin-name]@[domain].local [domain].local
+    - This command joins with user [domain user] from [domain].local to [domain].local
+  + Use command `realm list` to list the realms/domains it is apart of. It should output the domain you just joined, along with other information, such as its type, realm-name, domain-name, etc.
+  + You can now log into web01 machine (or SSH into it) through a domain user
+    - `ssh [domain-user]@alexandra.local@web01-alexandra`
+* #### <b>Installing Apache, Firewall Configuration</b>
+  + Install Apache HTTPD utility/package
+    - `yum install httpd`
+    - If you need to also install PHP: `yum install php`
+  + To add firewall rules to open ports
+    - `firewall-cmd --zone=public --add-port=[portnumber]/[tcp] --permanent` ex. 80/tcp = HTTP, 443/tcp = HTTPS...
+    - `firewall-cmd --reload`
+  + Use the command `firewall-cmd --list-all` to list all active firewall information, including open ports
 
 ### DHCP is Down Assignment 
 * <i>I accidentally setup web01 already as DHCP, so I'm going to ignore it for now and set up fs01 as DHCP then fix it later.</i>
