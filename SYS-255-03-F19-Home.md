@@ -260,3 +260,16 @@ How to edit and push information from Linux machine to your GitHub repository.
   * Activate it (just in case): `netsh dhcp server 10.0.5.8 scope 10.0.5.0 set state 1`
 * Renew the IP of WKS machine (since it uses DHCP)... `ipconfig /release` and `ipconfig /renew`
 
+## 11/19/2019
+### LAB10 - Powershell Scripting Lab
+* How to add a single user to an Active Directory
+  + <b>Sign in as local administrator on AD02</b>
+  + `Import-Module ActiveDirectory`
+  + `New-ADUser [username]` ex. `New-ADUser powersherry`
+  + `Get-ADUser -Filter * -Properties samAccountName | select samAccountName`
+* How to create a new Domain Group
+  + `New-ADGroup -Name "DomainGroupName" -groupScope Global`
+* How to add that user to Domain Group
+  + `Add-ADGroupMember -Identity alexandraDomainGroup -Members powersherry`
+* How to enable remote PowerShell Sessions
+  + `Enable-PSRemoting`
