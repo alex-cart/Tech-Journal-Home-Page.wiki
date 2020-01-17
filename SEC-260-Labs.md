@@ -1,5 +1,5 @@
-## Class Activity 1 - Simple Web Server
-###1/21/2019
+# Class Activity 1 - Simple Web Server
+## 1/21/2019
 * [Install CentOS WS](http://cyber-web/F19/Class%20ISOS/SEC-260/)
   + Disk Size: 10G, single file
   + Set Network Adapter to Bridged
