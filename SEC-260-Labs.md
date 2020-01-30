@@ -34,3 +34,28 @@
 * Re-edit the /etc/httpd/conf/httpd.conf file to add 8090
   + Restart HTTPD (`systemctl restart httpd`)
 
+## How to install NMAP, netcat, Telnet, and PHP(7.1?)
+### NMAP and netcat
+* `sudo yum -y install nmap`
+#### Sample Usage
+* `nmap 192.168.7.0/24 -p80`
+  + scans the 192.168.7.0/24 network for HTTP servers using port 80
+* `nc -l -p 8080`
+  + opens server/listener on port 8080
+* `nc 192.168.7.104 8080`
+  + opens a client connecting to server 192.16.87.104 over port 8080
+### Telnet
+* `sudo yum -y install telnet`
+#### Sample Usage
+* `telnet 192.168.7.80 80`
+  + `GET / HTTP/1.1`
+  + `Host: 192.168.7.80`
+  + opens telnet connection to 192.168.7.80 over port 80 (HTTP) to find HTTP page info
+  + gets the / directory file HTTP/1.1 web page data (can be replaced with `/index.html`, `/about/about.html`, etc)
+  + specifies the host it is connecting to. One IP may have multiple hosts on it, so specify if needed
+### PHP
+* `sudo yum install yum-utils –y`
+* `sudo yum install epel-release –y`
+* `sudo yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
+* `sudo yum-config-manager ––enable remi–php72`
+* `sudo yum install php php-common php-opcache php-mcrypt php-cli php-gd php-curl php-mysql –y`
