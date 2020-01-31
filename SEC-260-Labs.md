@@ -59,3 +59,42 @@
 * `sudo yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
 * `sudo yum-config-manager ––enable remi–php72`
 * `sudo yum install php php-common php-opcache php-mcrypt php-cli php-gd php-curl php-mysql –y`
+
+## PHP not working with GET/POST? Try some of these:
+* `sudo yum install yum-utils -y`
+* `sudo yum install epel-release -y`
+* `sudo yum install htpp://rpms.remirepo.net/enterprise/remi-release-7.rpm`
+* `sudo yum-config-manager --enable remi-php73`
+* `sudo yum install mariadb-server mariadb`
+* `sudo systemctl start mariadb`
+* `sudo mysql_secure_installation`
+* `sudo systemctl enable mariadb.service`
+* `sudo yum install php php-mysql`
+* `sudo systemctl restart httpd.service`
+* `sudo direwall-cmd --permanent --zone=public --add-service=http`
+* `sudo direwall-cmd --permanent --zone=public --add-service=https`
+* `sudo firewall-cmd --reload`
+* `sudo chmod -R 755 /var/www`
+* `sudo yum install realmd samba samba-common oddjob oddjob-mkhomedir sssd`
+* `sudo yum install sssd-common-1.16.2-13.el7_6.8.x86_64`
+* `sudo rpm -e --justdb sssd-client-1.16.2-13.el7_6.8.x86_64`
+* `sudo rpm -e --justdb sssd-client-1.16.4-21.el7_7.1.x86_64`
+* `yum install curl`
+* `yum install php-curl`
+* `vim /etc/yum.repos.d/city-fan.repo`
+  + `[CityFan]`
+  + `name=City Fan Repo`
+  + `baseurl=http://www.city-fan.org/ftp/contrib/yum-repo/rhel$releasever/$basearch/`
+  + `enabled=1`
+  + `gpgcheck=0`
+* `yum clean all`
+* `yum install curl`
+* `sudo yum install php-curl`
+* `systemctl restart httpd`
+
+### Start MariaDB for database
+* `mysql -u root -p`, then enter your MariaDB pass (root/d**4*****@)
+* `CREATE DATABASE specialsDB;` creates new database
+tbc
+
+
