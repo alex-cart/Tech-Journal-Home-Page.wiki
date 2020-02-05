@@ -97,4 +97,12 @@
 * `CREATE DATABASE specialsDB;` creates new database
 tbc
 
-
+## Certificate Authority
+## 2/5/2020
+We need to set up the Certificate Authority to secure our web server.
+1. Create a new VM or clone for the Certificate Authority
+2. Create a new user
+  + `sudo useradd certificate_authority_username` (ex. certmother)
+  + `sudo passwd certificate_authority_username` > enter password
+3. Check that SSHD is running
+4. Enable SSH SCP port: `firewall-cmd --permanent --add-port=22/tcp`
