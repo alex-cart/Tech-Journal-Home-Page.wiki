@@ -94,8 +94,19 @@
 
 ### Start MariaDB for database
 * `mysql -u root -p`, then enter your MariaDB pass (root/d**4*****@)
-* `CREATE DATABASE specialsDB;` creates new database
-tbc
+* `CREATE DATABASE specialsDB;` creates new database for specials page information
+* `USE specialsDB;` tell SQL to use specialsDB
+* `CREATE TABLE specials_input (
+  + `id MEDIUMINT NOT NULL AUTO_INCREMENT PRIMARY KEY,`
+  + `user_name CHAR(100),`
+  + `ccnumber BIGINT,`
+  + `secnum SMALLINT,`
+  + `expdate CHAR(12)`
+  + `);`
+  + Creates a table to store data
+* `GRANT ALL ON specialsDB.* to hacker@localhost IDENTIFIED BY 'hacker@ss';` give root privileges.
+* `exit` the mySQL MariaDB
+* Follow [this](https://www.ionos.com/community/hosting/php/use-php-to-insert-information-into-a-mysqlmariadb-database-from-an-html-form/) link to get the PHP script you've gotta use
 
 ## Certificate Authority
 ## 2/5/2020
