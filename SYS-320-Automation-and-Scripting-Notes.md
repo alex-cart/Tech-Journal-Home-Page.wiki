@@ -6,8 +6,8 @@
 + Initialize the git 
   + `git init`
 + Just in case, configure your username and email
-  + `git config --global user.name "Alexandra Cartwright"
-  + `git config --global user.email "alexandra.cartwright@mymail.champlain.edu"
+  + `git config --global user.name "Alexandra Cartwright"`
+  + `git config --global user.email "alexandra.cartwright@mymail.champlain.edu"`
 + Move your files to your \powershell\... folder, then go to that directory
   + `cp ~\Desktop\SYS-320\file.ps1 .\week#\homework`
   + `cd .\week#\homework`
