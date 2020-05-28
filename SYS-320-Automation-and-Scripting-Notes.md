@@ -18,3 +18,27 @@
   + `git remote add origin https://alexandra.cartwright@pineapple.champlain.edu/su20-sys320-81-alexandra-cartwright.git`
 + Push it
   + `git push -u origin master`
+
+# Useful Commands
++ `cmd | sort-object`
+  + sorts output of `cmd` alphabetically 
++ `cmd | where {...}`
+  + kinda like grep, but it gets entries from cmd that follow the criteria in `where {}`
+  + ex. `Get-Service | where { $_.Status -ilike "running" }`
+  + ex. `Get-WMIObject -list | where { $_.Name -ilike "Win32_*" }`
+    + in this example, we can include * in the string to specify that there can be more characters following
++ `cmd | Export-Csv -Path \path\to\output\file.csv -NoTypeInformation`
+  + exports output of cmd to output file.csv
++ `Get-Help cmd`
+  + get the help/man page for the cmd
+  + `Get-Help cmd -Examples` -- some example usages
+  + `Get-Help cmd -Details` -- details for each flag
+  + `Get-Help cmd -Online` -- searches online for result
+  + `Update-Help` -- updates the help pages
+
+## Regex (regular expressions)
++ `"*"`
+  + All characters possible
++ `"[a-z]"`
+  + All characters A-Z (non-case sensitive?)
++ 
