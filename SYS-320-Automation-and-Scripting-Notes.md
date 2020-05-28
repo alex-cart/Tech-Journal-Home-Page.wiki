@@ -1,8 +1,8 @@
 # Uploading to GIT
 + Open GIT bash
 + Go to your "PowerShell" folder (or create one under ~\powershell\)
-  + Make your working directory, ~\powershell\week{1,6}\{homework, classwork}
-  + `cd ~\powershell\`
+  + Make your working directory, `mkdir -p ~/powershell/week{1,2,3,4,5,6}/{homework,classwork}`
+  + `cd ~/powershell/`
 + Initialize the git 
   + `git init`
 + Just in case, configure your username and email
