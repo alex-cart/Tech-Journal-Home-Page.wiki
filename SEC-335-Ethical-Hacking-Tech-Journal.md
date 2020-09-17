@@ -132,3 +132,11 @@ Examples:
  + Scan results for Lab 2-2 : **Question 5**
    - Flags `-sV` is used to probe open ports to determine service/version info
    - this is useful to find what services are running on given ports. For example, you may see `22/tcp   open   ssh` that indicates that port 22/TCP is open for SSH protocol
+
+# Module 3 - Vulnerability Assessment
+## Lab 3-1 : NMAP Script Engine
+ + Vulnerability Assessment Script Categories:
+   - [NMAP Reference](https://nmap.org/book/nse-usage.html)
+   - Discovery: 
+      - Discover script discovers more about the target's network and other common services running. 
+      - Useful to get general information about HTTP, other network configurations, SSH
