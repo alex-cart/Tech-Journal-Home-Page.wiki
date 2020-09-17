@@ -49,6 +49,48 @@ Examples:
  + Any troubleshooting notes/issues
 
 # Module 2 - Active Recon
-## Lab 2-1 : NMAP Capture
- + NMAP
-   - 
+## Lab 2-1 : NMAP Capture and Lab 2-2 : NMAP timing and port options
+ + Default Scan: `nmap [server IP address]`
+   - Mostly TCP Packets; a few ICMP packets
+   - Scans the 1000 most common ports (including 80 -- look out for TCP handshake for HTTP)
+ + TCP Connect Scan
+   - Uses `-sT` to use TCP Connect() scan
+   - Used when SYN scan is not an option. The difference is that TCP scan does not leave it half open, but rather sends an ACK back before RST
+ + TCP FIN scan
+   - Uses `-sF`
+   - This scan uses primarily FIN TCP packets
+ + TCP ACK scan
+   - Uses `-sA`
+   - Only uses ACK packets. Open and filtered ports will return RST
+   - RST response: unfiltered
+   - No response : filtered
+   - ICMP unreachable error (type 3, code 1, 2, 3, 9, 10, 13) : filtered
+ + Scan results for Lab 2-2 : **Question 1**
+   - _Find 7 online hosts on 192.168.4.240/28; some may have ICMP blocked_
+   - `sudo nmap -sA -T3 192.168.4.240/28`
+      - `-sA` uses TCP ACK scan. It found 5 hosts (x.x.x.241, 243, 244, 246, 250)
+      - same rsults using flags, `-sP`, `-PR`
+   - `sudo nmap -sT -T3 192.168.4.240/28`
+      - `-sT` uses TCP Connect scan. It found 4 online hosts (x.x.x.241, 243, 246, 250)
+      - same results using flags, -PE
+   - `sudo nmap -Pn -T3 192.168.4.240/28`
+      - `-Pn` uses a "treat all hosts as online" flag, and found 6 online hosts (based on the ports that got discovered) (x.x.x.241, 242, 243, 244, 246, 250)
+   - `sudo nmap -sU -T3 192.168.4.240/28`
+      - `-sU` does UDP scan. It discovered 5 online hosts (x.x.x.241, 243, 244, 246, 250)
+   - *At this point, I have exhausted the scan options to try, without more than 6 results, and nobody else I reached out to has had any better luck, so I want to make the assumption that there are only 6 online hosts and -Pn is the way to go*
+  + Scan results for Lab 2-2 : **Question 2**
+   - `-iL` lets you input a list of hosts to scan from a file. Write a file using vim that contains the IP addresses you want to scan
+   - `sudo nmap -Pn -T3 -iL ~/Desktop/ip_list`
+  + Scan results for Lab 2-2 : **Question 3**
+   - To specify a port, use the `-p[PORT]` flag; to specify TCP vs UDP, use `-p [T/U]:[PORT]`
+   - `sudo nmap -sS -T3 -p T:80 -iL ~/Desktop/ip_list`
+  + Scan results for Lab 2-2 : **Question 4**
+   - When I ran the command `nmap -O -T3 -iL ~/Desktop/ip_list2` (where ip_list2 contained the server IP addresses: 192.168.4.244 and 192.168.4.246), I tried two versions: one using the --osscan-limit and one without. Both yielded the same result
+   - Without the OS Scan Limit flag, both servers and OS's were discovered;
+     - 192.168.4.244 is running Linux 3.X|4.X
+     - 192.168.4.246 is running Linux 3.X|4.X
+   - With the OS Scan Limit flag, the servers that do not have "1 open and 1 closed TCP port" **do not show up** -- so a server like 192.168.4.243 did not show up with a detected OS. I ran it then without the flag, and it predicted: `Running: Linux 3.X|4.X `
+   - For servers that do not have the open/closed TCP port requirements, it is less reliable to estimate completely accurately
+  + Scan results for Lab 2-2 : **Question 5**
+   - Flags `-sV` is used to probe open ports to determine service/version info
+   - this is useful to find what services are running on given ports. For example, you may see `22/tcp   open   ssh` that indicates that port 22/TCP is open for SSH protocol
