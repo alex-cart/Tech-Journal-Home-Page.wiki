@@ -85,6 +85,9 @@ Examples:
 
 # Module 2 - Active Recon
 ## Lab 2-1 : NMAP Capture and Lab 2-2 : NMAP timing and port options
+ + Simple scanning techniques:
+   - **fping** -- similar to ping, but for probing hosts at a more advanced level. You can ping many targets at the same time, or from a file. Used in Lab 2-1 for finding live hosts on a network. Use `-g [NETADDR/MASK]` flag to specify a network with network address and network mask
+   - [Source](https://fping.org/fping.1.html)
  + Default Scan: `nmap [server IP address]`
    - Mostly TCP Packets; a few ICMP packets
    - Scans the 1000 most common ports (including 80 -- look out for TCP handshake for HTTP)
@@ -97,9 +100,9 @@ Examples:
  + TCP ACK scan
    - Uses `-sA`
    - Only uses ACK packets. Open and filtered ports will return RST
-   - RST response: unfiltered
-   - No response : filtered
-   - ICMP unreachable error (type 3, code 1, 2, 3, 9, 10, 13) : filtered
+      - RST response: unfiltered
+      - No response : filtered
+      - ICMP unreachable error (type 3, code 1, 2, 3, 9, 10, 13) : filtered
  + Scan results for Lab 2-2 : **Question 1**
    - _Find 7 online hosts on 192.168.4.240/28; some may have ICMP blocked_
    - `sudo nmap -sA -T3 192.168.4.240/28`
