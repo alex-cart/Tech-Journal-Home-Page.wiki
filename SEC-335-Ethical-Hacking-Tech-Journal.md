@@ -42,11 +42,46 @@ Examples:
         theharvester -d apple.com -b googleCSE -l 500 -s 300
 ```
  + **[Metagoofil/exiftool](https://tools.kali.org/information-gathering/metagoofil)**
+   - Penetration Testing Tool for gathering and extracting public documents and associated metadata. Should be able to read PDF, DOC, XLS, PPT, DOCX, PPTX, XLSX.
    - Did not work as intended
    - Source: [GitHub](https://github.com/opsdisk/metagoofil)
- + dnsrecon
- + Netcraft
- + Any troubleshooting notes/issues
+```
+******************************************************
+*     /\/\   ___| |_ __ _  __ _  ___   ___  / _(_) | *
+*    /    \ / _ \ __/ _` |/ _` |/ _ \ / _ \| |_| | | *
+*   / /\/\ \  __/ || (_| | (_| | (_) | (_) |  _| | | *
+*   \/    \/\___|\__\__,_|\__, |\___/ \___/|_| |_|_| *
+*                         |___/                      *
+* Metagoofil Ver 2.2                                 *
+* Christian Martorella                               *
+* Edge-Security.com                                  *
+* cmartorella_at_edge-security.com                   *
+******************************************************
+
+ Usage: metagoofil options
+
+         -d: domain to search
+         -t: filetype to download (pdf,doc,xls,ppt,odp,ods,docx,xlsx,pptx)
+         -l: limit of results to search (default 200)
+         -h: work with documents in directory (use "yes" for local analysis)
+         -n: limit of files to download
+         -o: working directory (location to save downloaded files)
+         -f: output file
+
+ Examples:
+  metagoofil.py -d apple.com -t doc,pdf -l 200 -n 50 -o applefiles -f results.html
+  metagoofil.py -h yes -o applefiles -f results.html (local dir analysis)
+```
+ + **DNSRecon**
+   - Performs a series of reconnaissance on DNS, including checking NS records, generate MX/SOA/NS/A/AAAA/SPF/TXT DNS recods, perform SRV Record Enumeration, and more.
+   - I am not going to post the -h man page, but you can use it to perform enumeration on DNS records, such as "zone transfer" reports on servers and NS's and their associated DNS records.
+   - [Source](https://tools.kali.org/information-gathering/dnsrecon)
+ + **Netcraft**
+   - Netcraft has a lot of resources used to cross reference different technologies used by the domain entered. This includes any general "Background" information, any network information, IP delegation, SSL/TLS services, and more.
+   - [Source](https://www.netcraft.com/)
+ + **Any troubleshooting notes/issues**
+   - Metagoofil did not work for me initially, and it gave me a 429 error (too many requests); this is likely because I was making so many requests to the website that it blocked my IP temporarily. Later on, this issue was resolved and I was able to run Metagoofil. 
+     - I tried other troubleshoots to fix this issue, including using other or older versions of Metagoofil, which did not return any results either.
 
 # Module 2 - Active Recon
 ## Lab 2-1 : NMAP Capture and Lab 2-2 : NMAP timing and port options
