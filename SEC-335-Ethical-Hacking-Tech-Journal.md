@@ -137,6 +137,15 @@ Examples:
 ## Lab 3-1 : NMAP Script Engine
  + Vulnerability Assessment Script Categories:
    - [NMAP Reference](https://nmap.org/book/nse-usage.html)
+   - Broadcast:
    - Discovery: 
       - Discover script discovers more about the target's network and other common services running. 
-      - Useful to get general information about HTTP, other network configurations, SSH
+      - Useful to get general information about HTTP, other network configurations, SSH configs/hostkey, enumeration/encryption info
+      - `nmap --script=discovery 192.168.159.130`
+   - External:
+   - Safe:
+   - Version:
+      - Gives the versions of the services being ran on the listed ports
+      - Useful to see if services are out of date or have known vulnerabilities 
+      - `nmap -sV 192.168.159.130`
+
