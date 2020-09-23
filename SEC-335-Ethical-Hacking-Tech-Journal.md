@@ -143,9 +143,39 @@ Examples:
       - Useful to get general information about HTTP, other network configurations, SSH configs/hostkey, enumeration/encryption info
       - `nmap --script=discovery 192.168.159.130`
    - External:
+      - Scripts that cross reference pulled information with third party or external resources, such as who-is queries
+      - From this information, one can pull information from DNS anti-spam and open proxy blacklists to label it under SPAM, ATTACK, or PROXY
+      - `nmap --script=external 192.168.159.130`
+      - Example output:
+``` 
+dns-blacklist:
+  SPAM
+     sbl.spamhaus.org - FAIL
+  ATTACK
+     all.bl.blocklist.de - FAIL
+  PROXY
+     socks.dnsbl.sorbs.net - FAIL
+```
+ - Vuln. Ass. cont...
    - Safe:
+      - Runs scripts that are not too intrusive on the target system, such as service crashing, bandwidth use, or conducting actual exploits
+      - Many of the other scripts from other categories fall under this category 
+      - Used as the preliminary network discovery functionality to retrieve SSH Host keys, HTML web pages and headers/titles, other HTTP information (such as directories) which might become useful during exploitation phase. It is also useful if you don't want to create a lot of noise on the system
+      - `nmap --script=safe 192.168.159.130`
    - Version:
       - Gives the versions of the services being ran on the listed ports
       - Useful to see if services are out of date or have known vulnerabilities 
       - `nmap -sV 192.168.159.130`
+ + Other/Troubleshoot:
+   - To run individual script:
+      - `nmap [OPTIONS] --script script_name [IPADDR]
+   - Sometimes individual scripts won't work if the system is not configured for it. For example, if you try to check the SSL Certificate information script (ssl-cert) on a host that does not use HTTPS/have SSL running, you will get the "default" output
+
+## Lab 3-2: Nessus Class Activity
+ + Setting up Nessus scan:
+   - Policies > New Scan > Advanced Scan
+   - "Discovery" tab -- only modification is to uncheck Local Host Discovery so you don't need to scan your own system
+   - Everything under **Port Scanning, Service Directory, and Assessment** should be okay be default
+   - You might also want to disable all of the "Local Security Checks" plugin families (AIX LSC, Amazon Linux LSC, CentOS LSC, Debian LSC, F5, Fedora, etc.)
+      - these only work if you can log into the server
 
