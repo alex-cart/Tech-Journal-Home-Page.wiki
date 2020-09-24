@@ -184,4 +184,17 @@ dns-blacklist:
    - Everything under **Port Scanning, Service Directory, and Assessment** should be okay be default
    - You might also want to disable all of the "Local Security Checks" plugin families (AIX LSC, Amazon Linux LSC, CentOS LSC, Debian LSC, F5, Fedora, etc.)
       - these only work if you can log into the server
+ + Create a new scan; select the policy you just created as template
+   - Note: I got a notice: "NOTICE: Nessus has detected that API access on this scanner is diabled. If you believe this is an error, please try the following: Clear browser cache and refresh the page, Contact Support"
+      - So, I cleared the cache and data then it worked :^)
+ + Other notes:
+   - Policies:
+      - BASIC: Name and Description of a Policy
+      - DISCOVERY: relate to discovery and port scanning, including port ranges and methods
+         - Host Discovery: information for how to find hosts, such as whether to ping or not, how to handle unresponsive hosts, what methods to use for pinging (ARP, TCP, dest. ports, UDP, ICMP), and device specification
+         - Port Scanning: define how the port scanner behaves, which ports to scan. Use port ranges, how to enumerate data, which protocols to use for scanning, etc.
+         - Service Discovery: settings that attempt to map each open port with the service that is being run
+      - ASSESSMENT: configure how a scan identifies vulnerabilities and what vulnerabilities are detected; including identifying malware, consequences of brute force attack, vulns in a web app, etc.
+      - REPORT: specifies processing and output settings
+      - ADVANCED: specify more control over scan efficiency and operations of scan; debugging?
 
