@@ -1,3 +1,14 @@
+# Table of Contents
+## [Module 1 - Passive Recon](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SEC-335-Ethical-Hacking-Tech-Journal#module-1---passive-recon)
+### [Assignment 1-2 : Passive Recon Tools](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SEC-335-Ethical-Hacking-Tech-Journal#assignment-1-2--passive-recon-tools)
+## [Module 2 - Active Recon](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SEC-335-Ethical-Hacking-Tech-Journal#module-2---active-recon)
+### [Lab 2-1 : NMAP Capture](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SEC-335-Ethical-Hacking-Tech-Journal#lab-2-1--nmap-capture-and-lab-2-2--nmap-timing-and-port-options)
+### [Lab 2-2 : NMAP Timing and Port Options](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SEC-335-Ethical-Hacking-Tech-Journal#lab-2-1--nmap-capture-and-lab-2-2--nmap-timing-and-port-options)
+## [Module 3 - Vulnerability Assessment](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SEC-335-Ethical-Hacking-Tech-Journal#module-3---vulnerability-assessment)
+### [Lab 3-1 : NMAP Script Engine](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SEC-335-Ethical-Hacking-Tech-Journal#lab-3-1--nmap-script-engine)
+### [Lab 3-2 : Nessus Class Activity 1](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/SEC-335-Ethical-Hacking-Tech-Journal#lab-3-2-nessus-class-activity)
+
+
 # Module 1 - Passive Recon
 ## Assignment 1-2 : Passive Recon Tools
  + **[theHarvester](https://tools.kali.org/information-gathering/theharvester)**
@@ -177,7 +188,7 @@ dns-blacklist:
       - `nmap [OPTIONS] --script script_name [IPADDR]
    - Sometimes individual scripts won't work if the system is not configured for it. For example, if you try to check the SSL Certificate information script (ssl-cert) on a host that does not use HTTPS/have SSL running, you will get the "default" output
 
-## Lab 3-2: Nessus Class Activity
+## Lab 3-2 : Nessus Class Activity
  + Setting up Nessus scan:
    - Policies > New Scan > Advanced Scan
    - "Discovery" tab -- only modification is to uncheck Local Host Discovery so you don't need to scan your own system
