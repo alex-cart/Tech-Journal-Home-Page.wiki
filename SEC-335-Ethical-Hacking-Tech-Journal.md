@@ -138,6 +138,12 @@ Examples:
  + Vulnerability Assessment Script Categories:
    - [NMAP Reference](https://nmap.org/book/nse-usage.html)
    - Broadcast:
+      - Discovers hosts by sending broadcast messages to the target network
+      - Similar information that was pulled from default nmap scan with the addition of the MAC address of the target system
+      - For Vulnerability Assessment, it might be useful to collect a list of hosts this way for further queries or analysis
+      - `nmap --script=broadcast 192.168.159.130`
+      - Try also: `nmap --script broadcast-listener 192.168.159.130`
+
    - Discovery: 
       - Discover script discovers more about the target's network and other common services running. 
       - Useful to get general information about HTTP, other network configurations, SSH configs/hostkey, enumeration/encryption info
