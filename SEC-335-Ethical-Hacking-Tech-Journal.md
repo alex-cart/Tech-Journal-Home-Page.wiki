@@ -209,3 +209,39 @@ dns-blacklist:
       - REPORT: specifies processing and output settings
       - ADVANCED: specify more control over scan efficiency and operations of scan; debugging?
 
+# Module 4 - Password Guessing
+
+## Lab 4-1 : Password Guessing
+ + Tools Used: cewl, rsmangler, ncrack, hydra, medusa (Kali)
+ + **CEWL**: Custom Word List Generator -- generates a list of words based on the text in the body of a webpage, specified by URL.
+   - Useful for password cracking to find "most often occurring" words in a page
+   - \*Also can create list of email addresses from mailto links
+   - Useful options/flags:
+      - `-m [num]` = minimum word length (default 3)
+      - `-w [filename]` = write output to file
+      - `-e` = include email addresses (also specify `--email_file [file]`)
+ + **RSMANGLER**: mangles a word list or text file by line. Useful for generating a password list for bruteforce. *Important note:* try to keep the wordlist to <5 words to prevent too many outputs or the command from breaking.
+   - Useful options/flags: (NOTE: all options are ran by default; specify one to remove it from generating)
+      - `-m [num]` = --min, minimum generation length
+      - `-x [num]` = --max, maximum generation length
+      - `-t' = --leet , 1337 speak (otherwise `-T` does "full 1337", but it is buggy with the length)
+      - Word format: `-d` - doubles word , `-c` - capitalizes word, `-l` - lowercases word, `-u` - uppercases word, `-ed` - adds "ed" to end of word, `-ing` - adds "ing" to end of word
+      - Other formatting: `-C` - adds common words (admin, sys, pw, pwd), `--allow-duplicates` - allows duplicates in output list
+      - `-o [file]` = --out, output results to file
+      - Depending on complexity of expected password and the time you want to scan, you may want to remove some of the options, such as -ed, -ing, -d, -c, -l, -u, -t, --allow-duplicates, etc. This will decrease the number of outputs as well, so later tools to guess the password have less to process
+      - Example input: `rsmangler --file filename.txt --min 9 --max 12 -c -u -l -t -a -C --allow-duplicates -o mangled_words.txt`
+ + **MEDUSA**: "Parallel Network Login Auditor"; fast login brute-forcer with parallel testing against hosts, users, passwords, or services. Useful for HTTP login forms.
+   - Important flags/options:
+      - `-h [IP/hostname]` = target hostname or IP address
+      - `-u [TARGET]` = target username, where TARGET is a string
+      - `-p [TARGET]` = target password, where TARGET is a string
+      - `-f` = stop scanning after first valid username/password is found
+      - `-M` = name of module being used (ex. HTTP, SSH)
+      - `-O` = output to file [optional]
+      - `-H [FILE]` = alternative to `-h` to specify a file with target hostnames/IPs
+      - `-U [FILE]` = alternative to `-u` to specify file with target usernames
+      - `-P [FILE]` = alternative to `-p` to specify file with target passwords
+   - Example input: `medusa -h 192.168.111.128 -u acartwright -P passwordslist.txt -f -M http`
+ + **HYDRA**: network logon cracker for a variety of services.
+# Module 5 - Exploit Frameworks
+
