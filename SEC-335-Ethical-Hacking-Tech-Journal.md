@@ -146,6 +146,7 @@ Examples:
 
 # Module 3 - Vulnerability Assessment
 ## Lab 3-1 : NMAP Script Engine
+ + In this lab, we started using some of the more advanced capabilities of NMAP through using Nmap Scripting Engines (NSE) to do some vulnerability assessment and basic exploitation of the target system.
  + Vulnerability Assessment Script Categories:
    - [NMAP Reference](https://nmap.org/book/nse-usage.html)
    - Broadcast:
@@ -189,6 +190,7 @@ dns-blacklist:
    - Sometimes individual scripts won't work if the system is not configured for it. For example, if you try to check the SSL Certificate information script (ssl-cert) on a host that does not use HTTPS/have SSL running, you will get the "default" output
 
 ## Lab 3-2 : Nessus Class Activity
+ + In this lab, we ran Nessus against a target system to find vulnerabilities in the system. Nessus allows us to analyze the number of vulnerabilities, the criticality of these vulnerabilities, and insights into why the vulnerability is present and how to fix it. This is fundamental for Vulnerability Assessment.
  + Setting up Nessus scan:
    - Policies > New Scan > Advanced Scan
    - "Discovery" tab -- only modification is to uncheck Local Host Discovery so you don't need to scan your own system
@@ -196,7 +198,7 @@ dns-blacklist:
    - You might also want to disable all of the "Local Security Checks" plugin families (AIX LSC, Amazon Linux LSC, CentOS LSC, Debian LSC, F5, Fedora, etc.)
       - these only work if you can log into the server
  + Create a new scan; select the policy you just created as template
-   - Note: I got a notice: "NOTICE: Nessus has detected that API access on this scanner is diabled. If you believe this is an error, please try the following: Clear browser cache and refresh the page, Contact Support"
+   - Note: I got a notice: "NOTICE: Nessus has detected that API access on this scanner is disabled. If you believe this is an error, please try the following: Clear browser cache and refresh the page, Contact Support"
       - So, I cleared the cache and data then it worked :^)
  + Other notes:
    - Policies:
@@ -212,6 +214,7 @@ dns-blacklist:
 # Module 4 - Password Guessing
 
 ## Lab 4-1 : Password Guessing
+ + In this lab, we tried to crack into HTTP and SSH servers using Duane, Adam, Jim Hoag, Devin, and Joe as targets. We were "given" their usernames and had to crack their passwords based on hints from their bios using password generation and cracking tools.
  + Tools Used: cewl, rsmangler, ncrack, hydra, medusa (Kali)
  + **CEWL**: Custom Word List Generator -- generates a list of words based on the text in the body of a webpage, specified by URL.
    - Useful for password cracking to find "most often occurring" words in a page
@@ -231,6 +234,7 @@ dns-blacklist:
       - Depending on complexity of expected password and the time you want to scan, you may want to remove some of the options, such as -ed, -ing, -d, -c, -l, -u, -t, --allow-duplicates, etc. This will decrease the number of outputs as well, so later tools to guess the password have less to process
       - Example input: `rsmangler --file filename.txt --min 9 --max 12 -c -u -l -t -a -C --allow-duplicates -o mangled_words.txt`
  + **MEDUSA**: "Parallel Network Login Auditor"; fast login brute-forcer with parallel testing against hosts, users, passwords, or services. Useful for HTTP login forms.
+   - For HTTP login, Medusa is ideal
    - Important flags/options:
       - `-h [IP/hostname]` = target hostname or IP address
       - `-u [TARGET]` = target username, where TARGET is a string
@@ -242,6 +246,40 @@ dns-blacklist:
       - `-U [FILE]` = alternative to `-u` to specify file with target usernames
       - `-P [FILE]` = alternative to `-p` to specify file with target passwords
    - Example input: `medusa -h 192.168.111.128 -u acartwright -P passwordslist.txt -f -M http`
- + **HYDRA**: network logon cracker for a variety of services.
+ + **HYDRA**: network logon cracker for a variety of services. Similar to Medusa for password cracking parallelized, but also offers random password generation (`-x`).
+   - Better for non-HTTP login cracks, such as SSH
+   - Important flags/options:
+      - `-l [TARGET]` = login; the username of the target
+      - `-L [FILE]` = file with username logins against target
+      - `-P [FILE]` = file of passwords to test against target
+      - `-s [PORT]` = optional, define the port
+      - `-C [FILE]` = optional, file of "login:pass" to test against target
+      - `-f` = exit after first login/password crack
+      - `-o [FILE]` = save output to file
+   - Example input: `hydra -l alex.cartwright -P passwordfile.txt ssh://192.168.0.1`
 # Module 5 - Exploit Frameworks
-
+## Introduction to Metasploit with msfconsole commands (Assignment 4-1)
+ + Install Metasploit and msfconsole 
+   - `sudo service postgresql start` = starts the PostgreSQL database for Metasploit
+   - `ss -ant` or `sudo service postgresql status` = to make sure PostgreSQL is enabled (look for listening port 5432 on localhost from `ss -ant` command)
+   - `sudo msfdb init` = create and initialize msf database
+   - `msfconsole` = launches msfconsole. Use `db_status` to make sure it is up
+ + Troubleshooting!
+   - If you get an issue where it says "Database not connected" after entering msfconsole, check the previous commands (`sudo service postgresql start` and `sudo msfdb init`)
+   - If it still does not work, rebuild the cache using `db_rebuild_cache`
+ + Basic commands within msf console
+   - `msf> help` = gets general help for metasploit
+   - `msf> search` = search module name and description
+   - `msf> info` = display information about module
+ + Workspace commands
+   - `workspace` = view all workspaces
+   - `workspace -a [NAME]` = create new workspace
+   - `workspace -h` = get help for using workspace
+   - `workspace [NAME]` = start using workspace by name
+ + Scanning
+   - `db_nmap [OPTIONS]` = run NMAP scan against target with options, similar to normal NMAP. Use options `-sV` or `-A` to get versions of services running on the target. This gets saved to database...
+   - `hosts` = lists all host in the database. Will show IP address, MAC, name, OS Name, purpose, info, and comments
+   - `services [IP ADDR]` = opens service information for host stored in DB. If you ran `-sV` or `-A` against the system initially, the "info" column will show service information and versions
+   - `[OPTION] -c col1, col2` = to shorten the output of a table (such as hosts, services, etc.) by specifying columns
+## Lab 5-1 : Metasploit with MySQL
+ + In this lab, we explored the capabilities of Metasploit to start exploiting vulnerable MySQL login privileges
