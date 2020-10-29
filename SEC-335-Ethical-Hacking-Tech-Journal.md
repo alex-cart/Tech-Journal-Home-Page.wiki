@@ -320,3 +320,15 @@ dns-blacklist:
       - `set PAYLOAD cmd/unix/bind_netcat` to set the payload, set the hosts, then exploit
    - You now have an open session of netcat on remote system :)
    - This is similar to ShellShock exploit, where we can pass arbitrary code into a header field of a SMB query; this code gets executed and opens netcat listener on target system. Very bad.
+
+# Module 8
+## Lab 8-1 : John the Ripper
+ + John the Ripper [example guide](https://www.openwall.com/john/doc/EXAMPLES.shtml); [Homepage](https://www.openwall.com/john/)
+ + John the Ripper is a password cracking software that can take a file(s) like /etc/passwd or /etc/shadow and try to crack them
+ + Common Usages:
+   - NEEDS to be with root. So, use `sudo` or go to the root user
+   - `unshadow` - obtain the traditional Unix password file for shadow passwords.
+      - Example: `sudo unshadow /etc/passwd /etc/shadow > passwordsfile`
+   - `sudo john` - use the JTR tool
+   - `sudo john passwordsfile` and it will start scanning
+   - `sudo john --show passwordsfile` - will show all the outputs from the previous crack on the passwordsfile
