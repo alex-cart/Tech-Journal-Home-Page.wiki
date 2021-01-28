@@ -2,7 +2,12 @@
  * [Week 1 - Intro, Routing, DMZ](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/_new#week-1---intro-routing-dmz)
 
 # Week 1 - Intro, Routing, DMZ
+ * Intro blurb about Week 1
 ## Lab 1 - Routing and DMZ
+ * Here will be my notes for Week 1, Lab 1 in the format:
+ * Notes
+ * Troubleshooting
+ * Other Labs and Assignments may be listed here as well
 
 # Week 2 - Logging
 _Coming Soon..._
