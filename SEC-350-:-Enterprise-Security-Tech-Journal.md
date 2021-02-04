@@ -48,11 +48,12 @@ _**NEVER be root. Try to be alex@pc-alexandra or other user**_
      - `set service dns forwarding listen-address 172.16.50.2` -- listens on DMZ interface
      - `set service dns forwarding allow-from 172.16.50.0/29` -- forwards from the 172.16.50.0/29 network
      - commit and save. These two settings will reroute DNS traffic from 172.16.50.0/29 network through 172.16.50.2 to reroute through the firewall rule 10, towards the WAN and the internet.
+   + For more VYOS commands, reference [here](https://docs.vyos.io/en/equuleus/cli.html)
 
 ### Web01 
  * our web server uses CentOS with Apache to host web services in the DMZ Network
    + create sudo user using `adduser` , `passwd` , and `usermod -aG` to give him a name, password, and add him to `wheel` group (sudo); change hostname using `hostnamectl set-hostname`
-   + to edit network configurations, edit `/etc/sysconfig/network-scripts/ifcfg-ens192` file to include IP (`IPADDR`), Netmask (`PREFIX`), Gateway (`GATEWAY`), DNS (`DNS1`), boot protocol to "no" (`BOOTPROTO`) and set Automatically Connect to "yes" (`ONBOOT`) using DG and DNS addr 172.16.50.2; `CONFIG=SETTING` then save file and `systemctl restart network` to restart the network
+   + to edit network configurations, edit `/etc/sysconfig/network-scripts/ifcfg-ens192` file to include IP (`IPADDR`), Netmask (`PREFIX`), Gateway (`GATEWAY`), DNS (`DNS1`), boot protocol to "none" (or "static"???) (`BOOTPROTO`) and set Automatically Connect to "yes" (`ONBOOT`) using DG and DNS addr 172.16.50.2; `CONFIG=SETTING` then save file and `systemctl restart network` to restart the network
    + Once NAT and DNS forwarding are setup through the FW on DMZ interface, you can ping by IP or hostname
  * Install, enable, start HTTPD and open ports
    - to open ports 80 and 443 permanently, use the command: `firewall-cmd --zone=public --add-port=[portnumber]/[tcp] --permanent` and reload (`firewall-cmd --reload`)
@@ -70,7 +71,7 @@ _**NEVER be root. Try to be alex@pc-alexandra or other user**_
  * should be configured with a local user, hostname, IP address on DMZ network, DNS, Default Gateway
    + Open ports 514/tcp and 514/udp permanently on the firewall
    + Install syslog (`yum -y install rsyslog`)
-     - Modify /etc/rsyslog.conf to allow traffic over ports 514/tcp/udp; uncomment lines 15-16, 19-20 ($ModLoad imtcp/imudp, $InputTCPServerRun 514/$UDPServerRun 514)
+     - Modify /etc/rsyslog.conf to allow traffic over ports 514/tcp/udp; uncomment lines 15-16, 19-20 ($ModLoad imtcp/imudp, $InputTCPServerRun 514/$UDPServerRun 514) [*this will get re-commented later in order to configure log organization*]
      - Restart rsyslog and run `sudo netstat -tupan | grep 514` to make sure it is running. You should see two entries for TCP and two entries for UDP
      - After the forwarding is set up on web01, you can use the `sudo tail -f /var/log/messages` command to view new logs
 
@@ -78,7 +79,57 @@ _**NEVER be root. Try to be alex@pc-alexandra or other user**_
  * I ran into issues with web01 not working the right way... after setting up NAT to only forward IP without hostname address resolution, I could still ping 8.8.8.8 and google.com. I tried restarting the network, then it gave me an error and I had no IP. I restarted the WEB01, and then I could still ping both addresses. To remedy it, I tried to ping the firewall (172.16.50.2, success) and its hostname (fw01-alexandra, fail), then re-try the pings and the hostname resolution for google did not work.
 
 # Week 2 - Logging
-_Coming Soon..._
+## Lab 2 - Logging
+ * In this lab, we configure Logging protocols across our Enterprise to make log analysis easier through Log01
+### Log01
+ * You will need to re-comment the lines un-commented in the previous lab; Modify /etc/rsyslog.conf to stop traffic over ports 514/tcp/udp on lines 15-16, 19-20 ($ModLoad imtcp/imudp, $InputTCPServerRun 514/$UDPServerRun 514)
+ * Get the config file to dynamically create and name files based upon hostname, date and process name. Input over udp 514 is associated with the RemoteDevice ruleset which in turn uses the dynamic template configuration called “DynFile”. Use `wget -O /etc/rsyslog.d/03-sec350.conf 10.0.17.3/sec350/03-sec350.conf`
+   + Make sure Log01 is on the network (systemctl restart network), fw01 is online, and you can ping 10.0.17.3 :^)
+   + restart syslog **see Troubleshooting**
+ * logs will show up in /var/log/remote-syslog/pc01-alexandra/ directories by date and log type
+ * Install Splunk
+   + use `wget -c http://10.0.17.3/sec350/splunk-8.0.5.rpm` to copy the RPM file, then install it using `rpm -ivh splunk-8.0.5.rpm`. It is okay if it says "cannot create directory"
+   + Start Splunk> , `cd /opt/splunk/bin` ; `sudo ./splunk start --accept-license` ; `sudo ./splunk enable boot-start`
+     - see **Troubleshooting**
+   + Configure firewall ports for Splunk as listed under the Splunk header, then access the web UI from rw01 using the URI, 172.16.50.5:8000
+
+
+### Web01
+ * In order to send authenticated log messages to log01, edit the /etc/rsyslog.d/sec350.conf to include the line, `authpriv.* @172.16.50.5` and restarting rsyslog
+ * sent logger log to log01 using the logger command from before to test if it works. It should show up in the target's /var/log/remote-syslog/web01-alexandra directory with an appropriate file for the log
+
+### FW01
+ * send authentication messages from fw01 to log01 by issuing `#set system syslog host 172.16.50.5 facility authpriv level info`, then commit, save, restart (log out and log in again)
+   + This is not necessary for setup, but you can check if it works to be a good egg
+ * enable SSH on WAN interface of fw01; `# set service ssh listen-address 10.0.17.116` ; commit, save
+
+### Splunk
+ * To Install Splunk on log01
+   + use `wget -c http://10.0.17.3/sec350/splunk-8.0.5.rpm` to copy the RPM file, then install it using `rpm -ivh splunk-8.0.5.rpm`. It is okay if it says "cannot create directory"
+   + Start Splunk> , `cd /opt/splunk/bin` ; `sudo ./splunk start --accept-license` ; `sudo ./splunk enable boot-start`
+     - see **Troubleshooting**
+ * Other Commands
+   + `sudo ./splunk show web-port` = to see which port should be accessible from web
+   + `sudo ./splunk show splunkd-port` = to see which local port runs splunkd
+   + You will need to allow it through the firewall with the following ports: 8000 - Splunk Web, 8089 - Splunk Management Port, 8191 - KVStore
+     -  use the command: `firewall-cmd --zone=public --add-port=[portnumber]/[tcp] --permanent` for each port and reload (`firewall-cmd --reload`)
+ * Access Splunk web UI (172.16.50.5:8000) and log in from rw01
+   + Add Data to Splunk: Settings > Data:Data Inputs > Files and Directories > New Local File Directory
+   + Select Source: add the path to the directory of remote syslogs (/var/log/remote-syslog)
+   + **Input Settings**: Source Type: Select/linux_messages_syslog; Host: Segment in path/Segment number **4**; Index: Create new Index "remote-syslog"
+   + Start Searching, or search for `index="remote-syslog"`
+
+### Generate Auth Logs on VyOS and web01
+ * After SSH is enabled on FW01, you should SSH from local/remote computer (viewportal) to 192.168.4.31:2222 using standard cyber.local credentials (alexandra.cartwright@cyber.local / cyberlocalpassword); this is the web server/jump box. We will use this to see if we can connect to fw01, then web01 and check the logs. Use PuTTy
+   + SSH to the fw01 machine
+   + from that session (2), SSH to web01
+   + see if you can run logger from web01
+
+### Troubleshooting
+ * Early on in the lab, I changed the /etc/rsyslog.conf, copied over the 03-sec350.conf file, and restarted rsyslog on log01 and web01. However, once I did this, logger messages from web01 were not reaching the /var/log/remote-syslog directory.... the ./remote-syslog/ directory didn't even exist! I tried checking over all the config files, restarting rsyslog, using sudo and not using sudo, restarting the machine, everything I could think of.
+   + I checked the fw01 rules and it looked normal, I checked pinging from web to log and back, and restarted the networks again if it failed. Then it worked I guess? Make sure web01 has an IP and can ping log01
+ * When I try to accept license for splunk, I get the message "warning, cannot create "/opt/splunk/var/log/splunk", "/opt/splunk/var/log/introspection", "/opt/splunk/var/log/watchdog", "/opt/splunk/etc/licenses/download-trial"". I used chmod to change ownership of /opt directory to root:root recursively. Then I also issued the ./splunk commands with sudo
+
 
 # Week 3 - Segmentation
 _Coming Soon..._
