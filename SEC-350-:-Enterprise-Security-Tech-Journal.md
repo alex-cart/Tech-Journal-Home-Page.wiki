@@ -130,6 +130,17 @@ _**NEVER be root. Try to be alex@pc-alexandra or other user**_
    + I checked the fw01 rules and it looked normal, I checked pinging from web to log and back, and restarted the networks again if it failed. Then it worked I guess? Make sure web01 has an IP and can ping log01
  * When I try to accept license for splunk, I get the message "warning, cannot create "/opt/splunk/var/log/splunk", "/opt/splunk/var/log/introspection", "/opt/splunk/var/log/watchdog", "/opt/splunk/etc/licenses/download-trial"". I used chmod to change ownership of /opt directory to root:root recursively. Then I also issued the ./splunk commands with sudo
 
+## Homework 4 - New VyOS Admin & Key-Based Authentication
+ * Goals: add admin account to VyOS, create Key-Pair on SEC350.cyber.local, Log into new user using RSA key, provide log excerpt in Splunk that shows RSA-based login to fw01
+
+### Troubleshooting
+ * The standard commands for VyOS to create users are as follow:
+```$ configure
+# set system login user USERNAME full-name "NAME NAME"
+# set system login user USERNAME authentication plaintext-password PASSWORD
+# commit
+# save```
+
 
 # Week 3 - Segmentation
 _Coming Soon..._
