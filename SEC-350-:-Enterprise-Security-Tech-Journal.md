@@ -1,5 +1,9 @@
+![My Enterprise](https://lh4.googleusercontent.com/t5kttB1Xp5jw2TNrvXQaVK_nur7RajRefKf0xmybo0pJSnQJdR0h58kbPJf_40Y1oOBxDjWTEElvDQ=w962-h892-rw)
+
 # Table of Contents 
  * [Week 1 - Intro, Routing, DMZ](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/_new#week-1---intro-routing-dmz)
+ * [Week 2 - Logging](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/_new#week-2---logging)
+ * [Week 3 - Segmentation](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/_new#week-3---segmentation)
 
 _**NEVER be root. Try to be alex@pc-alexandra or other user**_
 # Week 1 - Intro, Routing, DMZ
@@ -33,6 +37,7 @@ _**NEVER be root. Try to be alex@pc-alexandra or other user**_
    + `commit` - used to commit changes to current config session
    + `save` - used to save configs from the commit session
    + `exit` - used to exit from the configure mode, or exit to logon
+   + `# set system host-name <hostname>` to set hostname
    + for now, we don't use DHCP on WAN/eth0; running `# show interfaces` will show the network interface configurations; to disable DHCP, run `# delete interfaces ethernet eth0 address dhcp` , `# set interfaces ethernet eth0 address 10.0.17.116/24` , then commit and save; same for DMZ and LAN where appropriate
    + to configure Default Gateway, use `# set protocols static route 0.0.0.0/0 next-hop 10.0.17.2` ... tells it that the next hop to get through the IPv4 static routing is to 10.0.17.2, the IP address of Default Gateway
    + to configure DNS, use `# set system name-server 10.0.17.2`
@@ -139,11 +144,58 @@ _**NEVER be root. Try to be alex@pc-alexandra or other user**_
 # set system login user USERNAME full-name "NAME NAME"
 # set system login user USERNAME authentication plaintext-password PASSWORD
 # commit
-# save```
+# save
+```
 
 
 # Week 3 - Segmentation
-_Coming Soon..._
+
+## Lab 3 - Segmentation
+### WKS01
+ * wks01 machine will need hostname, IP (172.16.150.50) + DG + DNS, new admin user account
+
+### FW01
+ * Create new NAT firewall rule (rule 15) for LAN and forward DNS requests from LAN
+```set nat source rule 15 description “NAT FROM LAN to WAN”
+set nat source rule 15 outbound-interface eth0
+set nat source rule 15 source address 172.16.150.0/24
+set nat source rule 15 translation address masquerade
+set service dns forwarding listen-address 172.16.150.2
+set service dns forwarding allow-from 172.16.150.0/24
+```
+ * After FW-MGMT, LOG, and WKS are set up, we've gotta add a route to get LAN to communicate to MGMT through the FW.
+   + `set protocols static route 172.16.200.0/28 next-hop 172.16.150.3` -- lets incoming traffic that in order to get to 172.16.200.0 MGMT network, they should next go to the LAN 172.16.150.0 network through FW-MGMT's interface on the LAN network
+ * Reconfigure logging to new LOG IP
+   + `# set system syslog host 172.16.200.10 facility authpriv level info`, then commit, save, restart (log out and log in again)
+   + Then also remove the old entry, `# delete system syslog host 172.16.50.5`
+
+### FW-MGMT
+ * Configure Firewall Management with host name, IP addresses for LAN and MGMT, and next hop
+   + `# set system host-name <hostname>`
+   + `# delete interfaces ethernet eth0 address dhcp` , `# set interfaces ethernet eth0 address 172.16.150.3/24` and eth1 for 172.16.200.2/28
+   + `# set protocols static route 0.0.0.0/0 next-hop 10.0.17.2`
+ * Once LOG is set up to be on MGMT network, create NAT source rules and DNS forwarding for MGMT network and system gateway & name server to 172.16.150.2
+   + `# set nat source rule 10` description, outbound-interface eth0, source address 172.16.200.0/28, translation address masquerade
+   + `# set service dns forwarding` listen-address 172.16.200.2, allow-from 172.16.200.0/28
+
+### LOG01
+ * Let's get this bad boy out of the DMZ and into the MGMT network where it can be safe and protected.
+   + Change the Network Adapter on VCenter
+   + edit /etc/sysconfig/network-scripts/ifcfg-ens192 with the new IP, `172.16.200.10, Prefix 28`, and DG and DNS `172.16.200.2`
+ * If all goes right and you set up the FW-MGMT correctly, you should be able to ping DG and to the internet
+   + From Log01 -> Internet, the path is: `Log01 -> MGMT Network -> DG FW-MGMT (eth1) -> LAN (eth0) -> DG FW01 (eth2) -> internet :^)`
+ * To re-enable logging on WEB and FW, you will need to set up the authpriv on both. See entries on those headings
+   + it won't hurt to restart rsyslog... speaking of troubleshooting
+
+### WEB
+ + In order to send authenticated log messages to log01, edit the /etc/rsyslog.d/sec350.conf to include the line, `authpriv.* @172.16.50.5` and restarting rsyslog
+
+### MGMT
+ * Another management system... 
+   + put it on the MGMT network
+   + change the hostname, create new Admin user account (with -adm) in name
+   + Give it IP (172.16.200.11/29) and DG + DNS (172.16.200.2)
+   + test ping, nslookup, curl
 
 # Week 4 - Network Firewalls
 _Coming Soon..._
