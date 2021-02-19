@@ -212,10 +212,162 @@ Make sure
    + `set zone-policy zone DMZ interface eth1`
    + `set zone-policy zone LAN interface eth2`
    + After this, traffic will stop.
- * Set up firewall rules to drop traffic between WAN and DMZ (bidirectional) and enable logging
-   + `set firewall name WAN-to-DMZ default-action-drop`
-   + `set firewall name WAN-to-DMZ default-action-drop`
-   + `set firewall name WAN-to-DMZ default-action-drop`
+ * Set up firewall rules to **drop** traffic between WAN and DMZ (bidirectional) and enable logging. MAKE SURE that you spell *everything* correctly! Especially "DMZ"!!!
+   + `set firewall name WAN-to-DMZ default-action drop`
+   + `set firewall name WAN-to-DMZ enable-default-log`
+   + `set firewall name DMZ-to-WAN default-action-drop`
+   + `set firewall name DMZ-to-WAN enable-default-log` (commit + save)
+   + `set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ` (**Don't forget this**)
+   + `set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN` (**Also don't forget this**)
+ * Enable/accept traffic from WAN to DMZ
+   + `set firewall name WAN-to-DMZ rule 10 action accept`
+   + `set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3`
+   + `set firewall name WAN-to-DMZ rule 10 destination port 80`
+   + `set firewall name WAN-to-DMZ rule 10 protocol tcp`
+   + `set firewall name WAN-to-DMZ rule 10 description "Allow WAN access to web01 HTTP"`
+   + now allow communication back...
+     - `set firewall name DMZ-to-WAN rule 1 action accept`
+     - `set firewall name DMZ-to-WAN rule 1 state established enable`
+ * Do the same step as above for DMZ-to-LAN and LAN-to-DMZ, except the Enable commands will be:
+   + `set firewall name DMZ-to-LAN rule 10 action accept`
+   + `set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10`
+   + `set firewall name DMZ-to-LAN rule 10 destination port 514`
+   + `set firewall name DMZ-to-LAN rule 10 protocol udp`
+   + No bidirectional needed from LAN-to-DMZ to require additional rules, since communication uses UDP... *but*
+ * Create firewall rule on LAN-to-DMZ to allow 80/TCP for web01 and create firewall for DMZ-to-LAN for the reply
+   + `set firewall name LAN-to-DMZ rule 10`... action accept, destination address 172.16.50.3, destination port 80, protocol tcp, description "...", commit;save, [make sure that DMZ-to-LAN has rule 1 action accept, state established enable, commit;save]
+ * Allow LAN-to-WAN, WAN-to-LAN as well. See below
+
+### FW-MGMT
+ * Create LAN and MGMT zones
+   + LAN-to-MGMT
+      - Allows 514/udp from LAN to log01
+      - Allow ICMP to log01 from LAN (rule 20), using protocol icmp
+      - Allow established connection traffic back through firewall
+   + MGMT-to-LAN
+      - Allow MGMT to initiate connection to anywhere (LAN)
+   + Don't forget to set zone-policies to each interface, then map the zone-policies to the firewall after creating the correct firewall
+
+
+```FW01 Firewall Rules
+name DMZ-to-LAN {
+   default-action drop
+   enable-default-log
+   rule 1 {
+      action accept
+      state {
+         established enable
+      }
+   }
+   rule 10 {
+      action accept
+      destination {
+         address 172.16.200.10
+         port 514
+      }
+      protocol udp
+}
+name DMZ-to-WAN {
+   default-action drop
+   enable-default-log
+   rule 1 {
+      action accept
+      state {
+         established enable
+      }
+   }
+}
+name LAN-to-DMZ {
+   default-action drop
+   enable-default-log
+   rule 10 {
+      action accept
+      description "Allow LAN to web01 HTTP"
+      destination {
+         address 172.16.50.3
+         port 80
+      }
+      protocol tcp
+   }
+}
+name WAN-to-DMZ {
+   default-action drop
+   enable-default-log
+   rule 10 {
+      action accept
+      description "Allow WAN to web01 HTTP"
+      destination {
+         address 172.16.50.3
+         port 80
+      }
+      protocol tcp
+   }
+}
+name LAN-to-WAN {
+   default-action drop
+   enable-default-log
+   rule 1 {
+      action accept
+      }
+   }
+}
+name WAN-to-LAN {
+   default-action drop
+   enable-default-log
+   rule 1 {
+      action accept
+      state {
+         established enable
+      }
+   }
+}
+```
+
+```FW-MGMT Firewall Rules
+name LAN-to-MGMT {
+   default-action drop
+   enable-default-log
+   rule 1 {
+      action accept
+      state {
+         established enable
+      }
+   }
+   rule 10 {
+      action accept
+      destination {
+         address 172.16.200.10
+         port 514
+      }
+      protocol udp
+   }
+   rule 20 {
+      action accept
+      destination {
+         address 172.16.200.10
+      }
+      protocol icmp
+}
+
+name MGMT-to-LAN {
+   default-action drop
+   enable-default-log
+   rule 1 {
+      action accept
+      }
+   }
+}
+
+```
+
+### Troubleshooting
+ * No spelling mistakes!
+ * Please make sure that if you attempt to ping, you are not connected through SSH.
+ * Make sure all firewall commands are execute in order, commit, and saved
+ * If some connection isnt working, don't forget to set the zone policies with the firewalls... i.e.
+   + `set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ`
+   + `set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN` 
+
 # Week 5 - Firewall 2 and Proxies
 _Coming Soon..._
 
