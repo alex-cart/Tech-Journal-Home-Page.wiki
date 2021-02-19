@@ -140,7 +140,8 @@ _**NEVER be root. Try to be alex@pc-alexandra or other user**_
 
 ### Troubleshooting
  * The standard commands for VyOS to create users are as follow:
-```$ configure
+```Java
+$ configure
 # set system login user USERNAME full-name "NAME NAME"
 # set system login user USERNAME authentication plaintext-password PASSWORD
 # commit
@@ -156,7 +157,8 @@ _**NEVER be root. Try to be alex@pc-alexandra or other user**_
 
 ### FW01
  * Create new NAT firewall rule (rule 15) for LAN and forward DNS requests from LAN
-```set nat source rule 15 description “NAT FROM LAN to WAN”
+```Java
+set nat source rule 15 description “NAT FROM LAN to WAN”
 set nat source rule 15 outbound-interface eth0
 set nat source rule 15 source address 172.16.150.0/24
 set nat source rule 15 translation address masquerade
@@ -249,7 +251,8 @@ Make sure
    + Don't forget to set zone-policies to each interface, then map the zone-policies to the firewall after creating the correct firewall
 
 
-```FW01 Firewall Rules
+```Java
+FW01 Firewall Rules
 name DMZ-to-LAN {
    default-action drop
    enable-default-log
@@ -323,7 +326,8 @@ name WAN-to-LAN {
 }
 ```
 
-```FW-MGMT Firewall Rules
+```Java
+FW-MGMT Firewall Rules
 name LAN-to-MGMT {
    default-action drop
    enable-default-log
