@@ -372,6 +372,22 @@ name MGMT-to-LAN {
    + `set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ`
    + `set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN` 
 
+## Homework 7 - Tunneling and Port Forwarding
+ * Set up port forwarding on FW01 to forward to WEB01. Port forwarding allows you to forward traffic to a destination of your choice from an alternate source.
+### FW01
+ * Create NAT destination rule on FW01
+   + `# set nat destination rule 10...`
+     - `... description "Port Forwarding HTTP from WAN to Web01`
+     - `... destination port 80`
+     - `... inbound-interface eth0`
+     - `... protocol tcp`
+     - `... translation address 172.16.50.3`
+   + This will allow you to browse to the FW's WAN address and access the web01 machine's
+
+### Other
+ * To allow Chrome on host machine to connect to web01...
+   + Open Internet Settings/Properties/Options > Connections > LAN settings > Proxy Server / Advanced > SOCKS: localhost:8080
+
 # Week 5 - Firewall 2 and Proxies
 _Coming Soon..._
 
