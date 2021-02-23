@@ -389,7 +389,31 @@ name MGMT-to-LAN {
    + Open Internet Settings/Properties/Options > Connections > LAN settings > Proxy Server / Advanced > SOCKS: localhost:8080
 
 # Week 5 - Firewall 2 and Proxies
-_Coming Soon..._
+
+## Lab 5 - Firewalls 2 and Web Proxies
+ * Set up proxy to improve firewall functionality and efficiency
+ * IMPORTANT: I don't know why this wasn't done already, but on FW-MGMT, make sure you have the following:
+```Java
+rule 15 {
+   action accept
+   destination {
+      address 172.16.200.10
+      port 8000 }
+   protocol tcp
+}
+```
+
+### FW01
+ * Create syslog entry config to deny traffic user kern facility at debug level, and send logs to Log01
+   + `set system host 172.16.200.10 facility kern level debug`
+ ```Java
+# show system syslog host 172.16.200.10
+show system syslog host 172.16.200.10
+>> facility authpriv {
+>>   level info }
+>> facility kern {
+>>   level debug }
+```
 
 # Week 6 - Enterprise DNS
 _Coming Soon..._
