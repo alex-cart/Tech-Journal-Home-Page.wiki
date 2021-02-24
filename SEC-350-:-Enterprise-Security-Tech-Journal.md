@@ -57,8 +57,8 @@ _**NEVER be root. Try to be alex@pc-alexandra or other user**_
 
 ### Web01 
  * our web server uses CentOS with Apache to host web services in the DMZ Network
-   + create sudo user using `adduser` , `passwd` , and `usermod -aG` to give him a name, password, and add him to `wheel` group (sudo); change hostname using `hostnamectl set-hostname`
-   + to edit network configurations, edit `/etc/sysconfig/network-scripts/ifcfg-ens192` file to include IP (`IPADDR`), Netmask (`PREFIX`), Gateway (`GATEWAY`), DNS (`DNS1`), boot protocol to "none" (or "static"???) (`BOOTPROTO`) and set Automatically Connect to "yes" (`ONBOOT`) using DG and DNS addr 172.16.50.2; `CONFIG=SETTING` then save file and `systemctl restart network` to restart the network
+   + create sudo user using `adduser` , `passwd` , and `usermod -aG [wheel] [uname]` to give him a name, password, and add him to `wheel` group (sudo); change hostname using `hostnamectl set-hostname`
+   + to edit network configurations, edit `/etc/sysconfig/network-scripts/ifcfg-ens192` file to include IP (`IPADDR`), Netmask (`PREFIX`), Gateway (`GATEWAY`), DNS (`DNS1`), boot protocol to "none" (or "static"???) (`BOOTPROTO`) and set Automatically Connect to "yes" (`ONBOOT`) using DG and DNS addr 172.16.50.2; `CONFIG=SETTING` format, then save file and `systemctl restart network` to restart the network
    + Once NAT and DNS forwarding are setup through the FW on DMZ interface, you can ping by IP or hostname
  * Install, enable, start HTTPD and open ports
    - to open ports 80 and 443 permanently, use the command: `firewall-cmd --zone=public --add-port=[portnumber]/[tcp] --permanent` and reload (`firewall-cmd --reload`)
@@ -122,7 +122,7 @@ _**NEVER be root. Try to be alex@pc-alexandra or other user**_
    + Add Data to Splunk: Settings > Data:Data Inputs > Files and Directories > New Local File Directory
    + Select Source: add the path to the directory of remote syslogs (/var/log/remote-syslog)
    + **Input Settings**: Source Type: Select/linux_messages_syslog; Host: Segment in path/Segment number **4**; Index: Create new Index "remote-syslog"
-   + Start Searching, or search for `index="remote-syslog"`
+   + Start Searching, or search for `index="remote-syslog"` **IMPORTANT**
 
 ### Generate Auth Logs on VyOS and web01
  * After SSH is enabled on FW01, you should SSH from local/remote computer (viewportal) to 192.168.4.31:2222 using standard cyber.local credentials (alexandra.cartwright@cyber.local / cyberlocalpassword); this is the web server/jump box. We will use this to see if we can connect to fw01, then web01 and check the logs. Use PuTTy
@@ -394,6 +394,7 @@ name MGMT-to-LAN {
  * Set up proxy to improve firewall functionality and efficiency
  * IMPORTANT: I don't know why this wasn't done already, but on FW-MGMT, make sure you have the following:
 ```Java
+show LAN-to-MGMT
 rule 15 {
    action accept
    destination {
@@ -414,6 +415,36 @@ show system syslog host 172.16.200.10
 >> facility kern {
 >>   level debug }
 ```
+### WEB01
+ * Allow Web01 to connect out to WAN 123/udp to update its network time
+```Java
+show DMZ-to-WAN rule 10 {
+   action accept 
+   destination {
+      port 123
+   }
+   protocol udp
+}
+show WAN-to-DMZ rule 15 {
+   action accept
+   description "Allow reply for system time"
+   destination {
+      address 172.16.50.3 
+   }
+   state {
+      established enable
+   }
+}
+```
+
+### Proxy01
+ * Create sudo user
+ * Give him IP address 172.16.50.4/29 on DMZ with 172.16.50.2 Gateway/DNS; give him hostname
+ * Send its syslog to log01
+   + vim /etc/rsyslog.d/sec350.conf
+   + `user.notice @172.16.200.10
+   + `authpriv.* @172.16.200.10` 
+ * its not working.
 
 # Week 6 - Enterprise DNS
 _Coming Soon..._
