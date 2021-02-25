@@ -175,7 +175,7 @@ set service dns forwarding allow-from 172.16.150.0/24
  * Configure Firewall Management with host name, IP addresses for LAN and MGMT, and next hop
    + `# set system host-name <hostname>`
    + `# delete interfaces ethernet eth0 address dhcp` , `# set interfaces ethernet eth0 address 172.16.150.3/24` and eth1 for 172.16.200.2/28
-   + `# set protocols static route 0.0.0.0/0 next-hop 10.0.17.2`
+   + `# set protocols static route 0.0.0.0/0 next-hop 10.0.17.2` -- questionably **next-hop 172.16.150.2**?
  * Once LOG is set up to be on MGMT network, create NAT source rules and DNS forwarding for MGMT network and system gateway & name server to 172.16.150.2
    + `# set nat source rule 10` description, outbound-interface eth0, source address 172.16.200.0/28, translation address masquerade
    + `# set service dns forwarding` listen-address 172.16.200.2, allow-from 172.16.200.0/28
@@ -442,9 +442,60 @@ show WAN-to-DMZ rule 15 {
  * Give him IP address 172.16.50.4/29 on DMZ with 172.16.50.2 Gateway/DNS; give him hostname
  * Send its syslog to log01
    + vim /etc/rsyslog.d/sec350.conf
-   + `user.notice @172.16.200.10
+   + `user.notice @172.16.200.10`
    + `authpriv.* @172.16.200.10` 
  * its not working. **MAKE SURE YOU CONFIGURE VCENTER CORRECTLY TO BE ON DMZ NETWORK!!!**
+ * Temporarily connect to the internet with a rule 20
+   + `action accept`, `destination port 80`, `protocol tcp`, `source address 172.16.50.4`
+   + sudo yum install squid, proxy software
+   + disable PermitRootLogin (no) from /etc/ssh/sshd_config
+ * Configure Squid
+   + make backup of /etc/squid/squid.conf (squid.conf.bak). Edit squid.conf to look like:
+```Python
+access_log syslog:local7.info
+# Replace the beginning 13 lines of the file with the following: 
+#<SEC350 ACL
+acl dmz src 172.16.50.0/29
+acl lan src 172.16.150.0/24
+acl centos dstdomain .centos.org
+acl uvm dstdomain .uvm.edu
+#SEC350 ACL>
+
+acl SSL_ports port 443  #SAME AS BEFORE
+acl Safe_ports port 80  #SAME AS BEFORE
+# Keep lines 14-38 
+
+# Replace lines 52-53 (http_access allow localnet & ..localhost) with the following: 
+#<SEC350 RULES
+http_access deny uvm
+http_access allow lan
+http_access allow dmz centos
+#SEC350 RULES>
+
+http_access deny_all  #SAME AS BEFORE
+http_port 3128        #SAME AS BEFORE
+
+# Remove coredump_dir...
+```
+ * Squid Configs above...
+   + Defined
+     + A copy of the Squid access log will be written to syslog as local7.info
+     + ACL for the dmz source addresses
+     + ACL for the lan source addresses
+     + ACL that shows the base domain for centos updates
+     + ACL that defines the domain for our neighbor, UVM
+     + Rule that first denies all traffic to UVM
+     + Rule that allows the LAN to use http
+     + Rule that allows the DMZ to only have http access to centos.org
+   + Enable and Start squid
+ * Enable Logging
+   + in /etc/rsyslog.d/sec350.conf, make sure you have the lines:
+     - `user.notice @172.16.200.10` </br> `authpriv.* @172.16.200.10` </br> `local7.info @172.16.200.10`
+   + restart rsyslog
+
+### WKS01
+ * After the Proxy server is up and set up to send logs to log01, configure wks01 to use Web Proxy in DMZ. On Chrome LAN settings, configure proxy settings. (Windows Search Internet Options/Properties > Connections > LAN Settings > *check* Use a proxy server > Advanced > Socks: **172.16.50.4 : 3128**) **NOTE: IP ADDR and PORT are subject to change?**
+
 
 # Week 6 - Enterprise DNS
 _Coming Soon..._
