@@ -444,7 +444,7 @@ show WAN-to-DMZ rule 15 {
    + vim /etc/rsyslog.d/sec350.conf
    + `user.notice @172.16.200.10
    + `authpriv.* @172.16.200.10` 
- * its not working.
+ * its not working. **MAKE SURE YOU CONFIGURE VCENTER CORRECTLY TO BE ON DMZ NETWORK!!!**
 
 # Week 6 - Enterprise DNS
 _Coming Soon..._
