@@ -415,6 +415,15 @@ show system syslog host 172.16.200.10
 >> facility kern {
 >>   level debug }
 ```
+ * Create temporary firewall rule to allow web connection from Proxy from DMZ-to-WAN
+   + `action accept`, `destination port 80`, `protocol tcp`, `source address 172.16.50.4`
+   + Also allow WAN-to-DMZ back (action accept, destination address 172.16.50.4, protocol tcp, source port 80, state established enable)
+   + Go to Proxy, install squid, and do the squid configs
+ * Create LAN-to-DMZ rule to allow connection to squid's port (3128/tcp)
+   + `action accept`, `destination port 3128`, `destination address 172.16.50.4`, `protocol tcp`
+ * Allow proxy to access WAN using tcp from any port
+   + `delete firewall name DMZ-to-WAN rule 20 destination` and any source port from WAN-to-DMZ
+
 ### WEB01
  * Allow Web01 to connect out to WAN 123/udp to update its network time
 ```Java
