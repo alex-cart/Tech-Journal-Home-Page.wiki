@@ -6,6 +6,18 @@
  * [Week 3 - Segmentation](https://github.com/alex-cart/Tech-Journal-Home-Page/wiki/_new#week-3---segmentation)
 
 _**NEVER be root. Try to be alex@pc-alexandra or other user**_
+
+# More room on log01
+ * Format new drive using fdisk
+   + `fdisk /dev/sdb` --> new primary partition, writequit
+   + `mkfs.ext4 /dev/sdb1` --> put EXT4 FS on partition
+ * Mount it
+   + `vim /etc/fstab` and add the line, `/dev/sdb1 <tab> /data <tab> defaults <tab> 0 0` where <tab> means press Tab
+   + Create "home" directory to store that data: `mkdir /data` and mount to it `mount -a`
+ * Verify
+   + `lsblk -f` : see that sdb1 partition has a file system
+   + `mount | grep data` : see sdb1's home directory (/data)
+
 # Week 1 - Intro, Routing, DMZ
  * We begin to build our Enterprise network with a DMZ. The firewall will act as the bridge between the DMZ and the outside world. The Firewall (FW01) will be connected to the SEC-350 WAN with network address 10.0.17.0/24, along with RW01 to test the firewall and the cyber.local server. Connected to the Firewall will be a LAN with network address 172.16.150.0/24 and the DMZ with network address 172.16.50.0/29, with two systems: WEB01 (web server) and LOG01 (logs). In this module, we will set this up, along with appropriate permissions, forwarding, address translation, and firewall rules through the firewall.
 ## Lab 1 - Routing and DMZ
@@ -388,6 +400,21 @@ name MGMT-to-LAN {
  * To allow Chrome on host machine to connect to web01...
    + Open Internet Settings/Properties/Options > Connections > LAN settings > Proxy Server / Advanced > SOCKS: localhost:8080
 
+
+### Field Extracting
+ * On Splunk, go to 172.16.200.10:8000/en-US/app/search/field_extractor
+ * select `sourcetype` : `linux_messages_syslog`, and find an entry that you want to filter, Next
+ * Use Regex expressions
+ * Highlight a field you want to parse on, give it a name, Add Extraction
+   + At this point, make sure you see at least one other direction/firewall
+ * Finish. Generate some new logs if you want ;)
+ * new search, index="remote-syslog" process=kernel, and select "firewall_name" on the left pane, select Top Values
+ * To compound multiple values (i.e. through proxy, sort by Source IP):
+   + Extracted Field: (source IP)
+   + Required: (squid-1)
+
+
+
 # Week 5 - Firewall 2 and Proxies
 
 ## Lab 5 - Firewalls 2 and Web Proxies
@@ -424,6 +451,11 @@ show system syslog host 172.16.200.10
  * Allow proxy to access WAN using tcp from any port
    + `delete firewall name DMZ-to-WAN rule 20 destination` and any source port from WAN-to-DMZ
 
+**ONCE** the Proxy is set up and you can browse from WKS to the internet through the proxy...
+ * Create new firewall rule for LAN-to-WAN to only allow established connections, and allow UDP/123 out to WAN
+   + `set firewall name LAN-to-WAN rule 5 protocol udp` ; `destination port 123`
+   + Delete "allow all" rule 1: `delete firewall name LAN-to-WAN rule 1`
+
 ### WEB01
  * Allow Web01 to connect out to WAN 123/udp to update its network time
 ```Java
@@ -445,6 +477,14 @@ show WAN-to-DMZ rule 15 {
    }
 }
 ```
+**ONCE** proxy is up and firewall removes default connection LAN-to-WAN, 
+ * Configure yum to use proxy for HTTP connections
+   + vim /etc/yum.conf and add line at the top: `proxy=http://172.16.50.4:3128`
+ * Reroute all the yum mirrors from /etc/yum.repos.d/CentOS-Base.repo
+   + from that file, comment lines: 15, 23, 31, 39 (anything that says mirrorlist)
+   + from that file, uncomment lines: 16, 24, 32, 40 (anything that says baseurl)
+ * Test?
+   + `yum clean all` ; `yum search wireshark`
 
 ### Proxy01
  * Create sudo user
@@ -501,10 +541,67 @@ http_port 3128        #SAME AS BEFORE
    + in /etc/rsyslog.d/sec350.conf, make sure you have the lines:
      - `user.notice @172.16.200.10` </br> `authpriv.* @172.16.200.10` </br> `local7.info @172.16.200.10`
    + restart rsyslog
+ * Open firewall to Squid service (optional port 3128/tcp ?)
+   + `firewall-cmd --add-service=squid --zone=public --permanent`
+
 
 ### WKS01
  * After the Proxy server is up and set up to send logs to log01, configure wks01 to use Web Proxy in DMZ. On Chrome LAN settings, configure proxy settings. (Windows Search Internet Options/Properties > Connections > LAN Settings > *check* Use a proxy server > Advanced > Socks: **172.16.50.4 : 3128**) **NOTE: IP ADDR and PORT are subject to change?**
 
+### LOG01
+**ONCE** proxy is up and firewall removes default connection LAN-to-WAN, 
+ * Configure yum to use proxy for HTTP connections
+   + vim /etc/yum.conf and add line at the top: `proxy=http://172.16.50.4:3128`
+ * Reroute all the yum mirrors from /etc/yum.repos.d/CentOS-Base.repo
+   + from that file, comment lines: 15, 23, 31, 39 (anything that says mirrorlist)
+   + from that file, uncomment lines: 16, 24, 32, 40 (anything that says baseurl)
+ * Test?
+   + `yum clean all` ; `yum search wireshark`
+
+
+## Homework 8 - Windows Logging
+
+### LOG01
+ * Open port 514/tcp for listening to Windows Logs
+   + `firewall-cmd --add-port=514/tcp --zone=public --permanent`
+
+### Splunk
+ * Settings > Data Inputs > TCP > New Local TCP:
+   + port 514
+   + Source Type : Structured > _json
+   + Create New Index > Index Name: windows-json
+
+### MGMT01
+ * Configure it on the Proxy from Chrome settings (see above)
+   + `Manual proxy setup`: Address (172.16.50.4:3128), Use proxy server except for addresses: 172.16.200.10; and Don't use the proxy server for local addresses
+ * Download nxlog-ce from 10.0.17.3
+ * Go to http://10.0.17.3/sec350 and install nxlog-ce-2.10.2150.msi
+   + edit C:\Program Files (x86)\nxlog\conf\nxlog.conf, with the file from 10.017.3/sec350/nxlog.conf
+```
+...
+</Extension>
+#Sec350
+<Extension _json>
+  Module   xm_json
+</Extension>
+<Input in>
+  Module   im_msvistalog
+  Query <QueryList>\
+        <Query ID="0">\
+        <Select Path="Security">*</Select>\
+        </Query>\
+        </QueryList>
+  Exec to_json();
+</Input>
+<Output out>
+  Module    om_tcp
+  Host      172.16.200.10
+  Port      514
+</Output>
+<Route 1>
+  Path
+```
+ * Start nxlog from Services
 
 # Week 6 - Enterprise DNS
 _Coming Soon..._
