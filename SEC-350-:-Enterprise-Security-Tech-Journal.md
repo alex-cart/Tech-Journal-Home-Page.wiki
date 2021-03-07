@@ -603,6 +603,7 @@ http_port 3128        #SAME AS BEFORE
 ```
  * Start nxlog from Services
 
+
 # Week 6 - Enterprise DNS
 _Coming Soon..._
 
