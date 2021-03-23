@@ -617,6 +617,25 @@ http_port 3128        #SAME AS BEFORE
    - SSH using Putty from SRV>web01 using real user and fake pass
    - SSH using Putty from SRV>Web01 using real creds
 
+# Splunk
+ * Create new event type
+   + use `index="remote-syslog" process=kernel -default-D`. Save > Event Type (give it name `vyos-drops`, color, priority 5)
+ * Create new Field Extraction to segregate zones (left panel, Extract New Fields)
+   + select some log
+   + use Regex
+   + highlight a portion you want to extract (ex. `DMZ-to-LAN`) and give it a name (ex. `firewall_name`)
+ * Create visualization
+   + press "Visualization" on the top panel
+   + Pivot - All fields
+   + Split rows -- host, firewall_name (field extraction)
+   + Split columns -- DPT port
+   + Save as > Dashboard Panel, name it (ex. `SEC350 SOC`)
+     + Name the Dashboard, name the Panel (ex. `FW drops by Host and Firewall by DPT`)
+   + Save Model Title same as the event type, (ex. `vyos-drop`)
+ * Set dashboard to home as default
+   + View the dashboard, press the "..." icon, select Set as Home Dashboard
+
+
 ## FW-MGMT
  * set hostname, set networking, create user
 ## MGMT
