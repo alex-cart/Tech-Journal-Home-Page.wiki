@@ -635,15 +635,40 @@ http_port 3128        #SAME AS BEFORE
  * Set dashboard to home as default
    + View the dashboard, press the "..." icon, select Set as Home Dashboard
 
-
 ## FW-MGMT
  * set hostname, set networking, create user
 ## MGMT
  * set hostname, networking
 
 # Week 6 - Enterprise DNS
-_Coming Soon..._
+## Lab 7 - Enterprise DNS Lab
 
+### MGMT01
+ * Add DNS role to mgmt01
+   + On Server Manager Dashboard, click "Add Roles and Features"
+     - on "Select Installation Type" select "Role-based or feature-based installation" 
+     - on "Select Destination Server" select "Select a server from the server pool"
+     - on "Select Server Role" select "DNS Server"
+     - "Add Features"
+   
+ * Configure sec350.local Forward Zones
+   + On the SM Dashboard, go to Tools > DNS for DNS Manager to configure the domain and hosts
+   + Right-click the "MGMT-ALEX" DNS server and select "Configure a DNS Server"
+     - Create a forward lookup zone
+     - Primary Server Location > "This server maintains the zone"
+     - Zone Name: "sec250.local"; zone file select "Create new file with this name: sec250.local.dns' "
+     - Do not allow dynamic updates
+     - Yes, it should forward queries to DNS server with the following IP address:
+       + 172.16.150.2 (IP of fw01/edge01 LAN)
+   + Add new hosts to the zone
+     - Click on sec350.local in the Forward Lookup Zone, right-click, and select "New Host (A or AAAA)", then add values for:
+       + mgmt01-alexandra : 172.16.200.11
+       + syslog01-alexandra : 172.16.200.10
+       + btv01-alexandra : 172.16.150.50
+       + edge01-alexandra : 172.16.150.2
+       + srv01-alexandra : 172.16.150.5
+       + fw-mgmt01-alexandra : 172.16.150.3
+       + web01-alexandra : 172.16.50.5
 # Week 8 - AppLocker
 _Coming Soon..._
 
