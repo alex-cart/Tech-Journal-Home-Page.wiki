@@ -669,6 +669,38 @@ http_port 3128        #SAME AS BEFORE
        + srv01-alexandra : 172.16.150.5
        + fw-mgmt01-alexandra : 172.16.150.3
        + web01-alexandra : 172.16.50.5
+ * Configure reverse zones
+   + Select the Reverse Lookup Zone tab in DNS Manager
+     - Select Primary Zone
+     - Use IPv4 Reverse Lookup Zone configuration
+     - on "Reverse Lookup Zone Name", configure it for the MGMT network (`Network ID: 172.16.200.`)
+   + Add PTR pointers in the Reverse Lookup Zone
+     - Open the Reverse Zone, right click, New Pointer PTR
+     - Create entry for MGMT01 by entering Host IP: 11 (host addr), Hostname (FQDN of MGMT): mgmt01-alexandra.sec350.local 
+     - Do the same for syslog and fw-mgmt
+   + Create Reverse Zone for LAN and DMZ as well, and their hosts
+ * Configure hosts to use local DNS Server (MGMT)
+   + change configuration of mgmt01-alexandra to have DNS point to mgmt01
+
+### EDGE01
+ * Configure firewalls to forward DNS traffic to DNS server
+   - `# set service dns forwarding domain sec350.local server 172.16.200.11`
+   - create firewall DMZ-to-LAN rule 15 action accept, destination address 172.16.200.11, dest port 53, protocol udp
+
+### FW-MGMT
+ * Configure firewalls to forward DNS traffic to DNS server
+   - `# set service dns forwarding domain sec350.local server 172.16.200.11`
+   - [**NOT NEEDED**] create firewall MGMT-to-LAN rule 10 action accept, protocol udp, source address 172.16.200.11, source port 53, state established enable
+   - create firewall LAN-to-MGMT rule 15 action accept, destination address 172.16.200.11, dest port 53, protocol udp
+
+### BTV, Syslog, SRV, WEB
+ * Change DNS to 172.16.200.11
+   + Linux: edit `/etc/sysconfig/network-scripts/ifcfg-ens192`
+   + Windows: edit network adapter configuration properties
+
+### Troubleshooting
+ * If reverse lookup (IP to hostname) isnt working, try deleting and re-creating PTR record, and restarting the network on the machine
+
 # Week 8 - AppLocker
 _Coming Soon..._
 
