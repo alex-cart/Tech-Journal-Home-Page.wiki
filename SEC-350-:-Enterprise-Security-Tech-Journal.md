@@ -701,6 +701,8 @@ http_port 3128        #SAME AS BEFORE
 ### Troubleshooting
  * If reverse lookup (IP to hostname) isnt working, try deleting and re-creating PTR record, and restarting the network on the machine
 
+
+_**IMPROTANT ALEX MAKE DESCRIPTIONS REEEEE**_
 # Week 8 - AppLocker
 _Coming Soon..._
 
