@@ -686,12 +686,14 @@ http_port 3128        #SAME AS BEFORE
  * Configure firewalls to forward DNS traffic to DNS server
    - `# set service dns forwarding domain sec350.local server 172.16.200.11`
    - create firewall DMZ-to-LAN rule 15 action accept, destination address 172.16.200.11, dest port 53, protocol udp
+ * add the name server, `set system name-server 172.16.200.11`
 
 ### FW-MGMT
  * Configure firewalls to forward DNS traffic to DNS server
    - `# set service dns forwarding domain sec350.local server 172.16.200.11`
    - [**NOT NEEDED**] create firewall MGMT-to-LAN rule 10 action accept, protocol udp, source address 172.16.200.11, source port 53, state established enable
    - create firewall LAN-to-MGMT rule 15 action accept, destination address 172.16.200.11, dest port 53, protocol udp
+ * add the name server, `set system name-server 172.16.200.11`
 
 ### BTV, Syslog, SRV, WEB
  * Change DNS to 172.16.200.11
