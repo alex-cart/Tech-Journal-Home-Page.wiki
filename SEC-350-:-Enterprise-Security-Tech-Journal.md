@@ -774,15 +774,68 @@ _Coming Soon..._
    + Move cert from SRV to WEB using pscp
      - `scp web01.cert alex@web01-alexandra.sec350.local:`
  * Repeat these steps for the cacert.pem file, as mentioned above
+ * For later, send the cert to mgmt:
+   + `scp cacert.pem alex-adm@mgmt01-alexandra.sec350.local` and it will show up in C:\Users\alex-amd
 
 ### WEB
  * You can inspect the file that just got moved using
    + `openssl x509 -in cacert.pem -noout -text`
- * Install SSL
+ * Install SSL (can be done from SSH on SRV)
    + `sudo yum install -y mod_ssl`
+ * Configure WEB to use the signed cert
+   + Create directory to store private key and public cert for CA and web server
+     - `sudo mkdir /etc/httpd/ssl`
+     - `sudo cp cacert.pem web01.cert web01.key /etc/httpd/ssl` - move the important files
+     - `sudo chown -R root:apache /etc/httpd/ssl` - give ownership to root and apache group
+     - `sudo chmod 640 /etc/httpd/ssl/*` - change permissions of the file
+     - `sudo ls -l /etc/httpd/ssl/` - make sure it worked
+   + Modify SSL config file to reference these certs and keys
+     - `sudo vim /etc/httpd/conf.d/ssl.conf` 
+       * Under Server Certificate (line ~100), comment `SSLCertificateFile .../localhost.crt` and add `SSLCertificateFile /etc/httpd/ssl/web01.cert`
+       * Under Server Private Key (line ~103), comment the `SSLCertificateKeyFile .../localhost.key` file and add `SSLCertificateKeyFile /etc/httpd/ssl/web01.key`
+       * Under Server Certificate Chain, add `SSLCertificateChainFile /etc/httpd/ssl/cacert.pem` and uncomment the other ChainFile line if applicable
+     - Tell apache to read the new ssl folder we made
+       * `sudo restorecon -R /etc/httpd`
+     - restart httpd
+ * Adjust web01's firewall to allow HTTPS through
+   + check that 443/tcp is open on WEB
+   + `sudo firewall-cmd --zone=public --add-service=http --permanent`
+   + `sudo firewall-cmd --zone=public --add-service=https --permanent`
+   + `sudo firewall-cmd --reload`
+   + Adjust EDGE ??
+     - Now when you browse to HTTPS version of the site, it will say its untrusted because its self-signed
+
+### MGMT01
+ * Trust the CA 
+   + "Manage Computer Certificates" on Control Panel, click on Trusted Root Certification Authority > Certificates
+   + Right-click, All Tasks > Import :  import cacert.pem from C:\Users\alex-adm into Trusted Root Certification Authorities Certificate Store. Verify results
+     - Trusted Root Certification Authority/Certificates - `Issued to: ca01-alexandra, Issued By: ca01-alexandra, Expiration Date: 03/31/2024 (may change), Intended Purposes: <All>, Friendly Name: None`
+   + Help match the IP to the hostname
+     - Use Admin privs to edit C:\Windows\System32\drivers\etc\hosts to add the line
+       * `172.16.50.5    web01-alexandra`   
+
+### CA
+ * Change SSH Server port on CA to 2022 to only allow SRV to SSH into non-root user
+   + Disable SSH root login
+     - `sudo vim /etc/ssh/sshd_config` - go to line 38 and uncomment `PermitRootLogin yes` and change it to `no`
+   + Allow only SSH login to alex
+     - still in sshd_config, add the line, `AllowUsers alex`
+   + Change port to 2022
+     - still in sshd_config, uncomment line 17 `Port 22` and change 22 to 2022 (or add a new line)
+     - exit sshd, open firewall `sudo firewall-cmd --add-port=2022/tcp --permanent` and `sudo firewall-cmd --reload`
+     - restart ssh , `sudo systemctl restart sshd`
+     - See Troubleshooting
+   + Only SRV should be able to SSH into it
+     - `sudo vim /etc/hosts.allow` and add `sshd:  172.16.200.5, LOCAL`, to allow SRV
+     - `sudo vim /etc/hosts.deny` and add `sshd: ALL` to deny all others
 
 ### Troubleshooting
- * If logs arent coming in from FW-MGMT on splunk but they are on syslog, then try changing the time frame on Splunk
+ * If logs arent coming in from FW-MGMT on splunk but they are on syslog, then try changing/refreshing the time frame on Splunk
+ * If you can't restart sshd on CA because sshd.service failed, tell SELinux to update
+   - Intstall semanage : `sudo yum install -y policycoreutils-python`
+   - `semanage port -a -t ssh_port_t -p tcp 2022` to add the new port
+   - restart sshd
+
 # Week 11 - VPN
 _Coming Soon..._
 
