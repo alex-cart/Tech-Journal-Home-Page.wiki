@@ -604,6 +604,8 @@ http_port 3128        #SAME AS BEFORE
 ```
  * Start nxlog from Services
 
+# Week 8 - Log Visualization
+_Coming Soon..._
 ## Lab 6 - Log Visualizations
 
 ## SRV01
@@ -703,17 +705,62 @@ http_port 3128        #SAME AS BEFORE
 ### Troubleshooting
  * If reverse lookup (IP to hostname) isnt working, try deleting and re-creating PTR record, and restarting the network on the machine
 
-
-_**IMPROTANT ALEX MAKE DESCRIPTIONS REEEEE**_
-# Week 8 - AppLocker
-_Coming Soon..._
-
-# Week 9 - Log Visualization
-_Coming Soon..._
-
 # Week 10 - Enterprise PKI
-_Coming Soon..._
+## Lab 10 - Enterprise PKI Lab
 
+### SETUP
+ * Move SRV to the MGMT with IP address 172.16.200.5
+ * MGMT
+   * Update the forward and reverse pointers for SRV to be on MGMT network
+   * Create forward and reverse pointers for CA01
+ * Edge: update any rules that connect to SRV to the new address
+
+### CA
+ * Open up CA and put it on the MGMT network with IP 172.16.200.12/28 and other networking
+ * Give it a hostname, sudo user, disable root remote login
+ * After SRV, MGMT, EDGE, FW-MGMT are set up for CA and SRV, create certificate authority
+   + go do `[root ~]# cd /etc/pki/tls/misc`
+     - this directory should have CA, c_hash, c_info, c_issuer, and c_name
+   + issue `./CA -newca`, then Enter for create new
+     - `PEM pass phrase: ` = enter CA private key
+     - `Country Name: ` = US
+     - `State Name: ` = Vermont
+     - `Locality Name: ` = Burlington
+     - `Org Name: ` = Champlain College
+     - `Org Unit Name: ` = SEC350
+     - `Common Name: ` = ca-alexandra
+     - Pass phrase for cakey.pem? **SAME AS CA PRIVATE KEY**
+
+### WEB
+ * Create a private key
+   + SSH from SRV to alex
+   + Generate the key
+     - `openssl genrsa -aes256 -out web01.secure.key` and give it a pass phrase
+     - remove the pass phrase; `openssl rsa -in web01.secure.key -out web01.key`
+   + Create Certificate Signing Request (CSR) to send to CA
+     - `openssl req -new -key web01.key -out web01.csr`
+     - `PEM pass phrase: ` = enter CA private key
+     - `Country Name: ` = US
+     - `State Name: ` = Vermont
+     - `Locality Name: ` = Burlington
+     - `Org Name: ` = Champlain College
+     - `Org Unit Name: ` = SEC350
+     - `Common Name: ` = web01-alexandra
+   + Decode the CSR file
+     - `openssl req -in web01.csr -noout -text`
+ * Sign the CSR to CA
+   + Install pscp (SCP for Windows) on [SRV](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) and copy the CSR file to SRV
+     - `scp web01.csr alex@web01-alexandra.sec350.local/home/alex/web01.csr [TARGET_LOCATION]`
+   + Copy the CSR file from SRV to CA
+     - `scp web01.csr alex@ca01-alexandra.sec350.local:`
+
+### CA (Part 2)
+ * move web01.csr to /etc/pki/CA/newcerts, `mv /home/uname /etc/pki/CA/newcerts`
+ * Sign the CSR certificate
+   + `openssl ca -in web01.csr -out web01.cert`
+
+### Troubleshooting
+ * If logs arent coming in from FW-MGMT on splunk but they are on syslog, then try changing the time frame on Splunk
 # Week 11 - VPN
 _Coming Soon..._
 
