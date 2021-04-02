@@ -728,8 +728,11 @@ _Coming Soon..._
      - `Locality Name: ` = Burlington
      - `Org Name: ` = Champlain College
      - `Org Unit Name: ` = SEC350
-     - `Common Name: ` = ca-alexandra
+     - `Common Name: ` = ca01-alexandra
+     - Email & Challenge Password don't put anything (enter)
      - Pass phrase for cakey.pem? **SAME AS CA PRIVATE KEY**
+ * If you mess something up, use these commands:
+   - `# cd /etc/pki/CA ; rm -rf * ; mkdir certs crl newcerts private`
 
 ### WEB
  * Create a private key
@@ -755,9 +758,28 @@ _Coming Soon..._
      - `scp web01.csr alex@ca01-alexandra.sec350.local:`
 
 ### CA (Part 2)
- * move web01.csr to /etc/pki/CA/newcerts, `mv /home/uname /etc/pki/CA/newcerts`
+ * move web01.csr to /etc/pki/CA/newcerts, `mv /home/uname/web01.csr /etc/pki/CA/newcerts`
  * Sign the CSR certificate
-   + `openssl ca -in web01.csr -out web01.cert`
+   + `openssl ca -in web01.csr -out web01.cert`. It worked if you see "Signature OK"
+   + type "y" to sign the certificate; then commit (y)
+ * Copy the signed cert to Web01
+   + Make a copy of the web01.cert to the user home directory, then remove everything before "BEGIN CERTIFICATE" to leave everything between "BEGIN.." and "END.."
+ * do the same for the CA's public key
+   + copy /etc/pki/CA/cacert.pem to CA/home/alex, remove all the lines before "BEGIN CERTIFICATE", and do the SRV steps below to copy it to SRV, then copy it to WEB
+ 
+### SRV
+ * Send the cert file to web01
+   + Use pscp again to get the cert file on SRV
+     - `scp alex@ca01-alexandra.sec350.local:/home/alex/web01.cert .`
+   + Move cert from SRV to WEB using pscp
+     - `scp web01.cert alex@web01-alexandra.sec350.local:`
+ * Repeat these steps for the cacert.pem file, as mentioned above
+
+### WEB
+ * You can inspect the file that just got moved using
+   + `openssl x509 -in cacert.pem -noout -text`
+ * Install SSL
+   + `sudo yum install -y mod_ssl`
 
 ### Troubleshooting
  * If logs arent coming in from FW-MGMT on splunk but they are on syslog, then try changing the time frame on Splunk
