@@ -832,13 +832,76 @@ _Coming Soon..._
 ### Troubleshooting
  * If logs arent coming in from FW-MGMT on splunk but they are on syslog, then try changing/refreshing the time frame on Splunk
  * If you can't restart sshd on CA because sshd.service failed, tell SELinux to update
-   - Intstall semanage : `sudo yum install -y policycoreutils-python`
+   - Install semanage : `sudo yum install -y policycoreutils-python`
    - `semanage port -a -t ssh_port_t -p tcp 2022` to add the new port
    - restart sshd
 
 # Week 11 - VPN
-_Coming Soon..._
 
+### MGMT
+ * Install Active Directory Users and Computers
+   + Manage > New Roles and Features > Add Active Directory Domain Services
+ * Promote it to DC
+   + Create new Forest, alex.local
+ * Open Tools > AD Users and Computers
+   + Create an "alex" OU and add two users in it -- one should be a Domain admin
+
+### CA
+ * In root, create and sign a "Certificate Revocation List"
+   + `[root] cd /etc/pki`
+   + `echo 1000 > CA/crlnumber`
+   + `openssl ca -gencrl` and enter the PEM passwd
+ * Allow SSH from EDGE
+   + `sudo vim /etc/hosts.allow` and add `sshd: 172.16.150.2, LOCAL`
+
+### FW-MGMT
+ * Add new firewall rule LAN-to-MGMT
+   + action accept, destination address 172.16.200.12, destination port 2022, protocol tcp_udp
+ * Add new firewall rule MGMT-to-LAN
+   + status established enable
+
+### EDGE
+ * Enable SSH from LAN
+   + `# set service ssh listen-address 172.16.150.2`
+ * SSH into EDGE from MGMT. Create a CSR and private key
+   + Enter sudo mode: `sudo -i`
+   + Make cert directory `mkdir cert; cd cert`
+   + `openssl req -new -newkey rsa:2048 -nodes -keyout edge01-alexandra.key -out edge01-alexandra.csr`
+     - Enter `US; Vermont; Burlington; Champlain College; SEC350; edge01-alexandra; alex.cart@alex.local`
+   + Copy this file from edge01 to ca01
+     - `scp -P 2022 edge01-alexandra.csr alex@ca01-alexandra.sec350.local:`
+     - **WITHIN CA**, move CSR to /etc/pki/CA/newcerts
+       + `openssl ca -in edge01-alexandra.csr -out edge01-alexandra.cert`
+   + Copy the PEM file and the cert back to EDGE
+     - `scp -P2022 alex@172.16.200.12:/etc/pki/CA/newcerts/edge01-alexandra.cert .`
+     - `scp -P2022 alex@172.16.200.12:/etc/pki/CA/cacert.pem .`
+     - `mv edge01-alexandra.cert cacert.pem /root/cert`
+ * Enable Crypto for OpenVPN
+   + from edge, in /root/cert/ `openssl dhparam -out dh2048.pem 2048`
+   + copy them to auth `cp cacert.pem dh2048.pem edge01-alexandra.cert edge01-alexandra.key /config/auth`
+ * Create a interface for openvpn
+   + `set interfaces openvpn vtun0`
+   + `set interfaces openvpn vtun0 persistent-tunnel`
+   + `set interfaces openvpn vtun0 protocol udp`
+   + `set interfaces openvpn vtun0 server`
+   + `set interfaces openvpn vtun0 server push-route 172.16.150.0/24`
+   + `set interfaces openvpn vtun0 server subnet 172.16.99.0/24`
+   + `set interfaces openvpn vtun0 tls`
+   + `set interfaces openvpn vtun0 tls ca-cert-file /config/auth/cacert.pem
+ * Create Zone and Firewall for interface
+   + `set zone-policy zone VPN interface vtun0`
+   + `set firewall name DMZ-to-VPN` , `set firewall name LAN-to-VPN` , `set firewall name VPN-to-DMZ` , `set firewall name VPN-to-LAN` 
+ * Sign the CSR
+   + `openssl ca -in rw01.csr -out rw01.cert`
+   + Transfer it
+     - `cd /etc/pki/CA/vpn/rw01` then `cp /etc/pki/CA/cacert.pem .`
+     - go to the above directory, `cd ..` and `zip -er client_key.zip rw01` 
+     - `scp client_keys.zip alexandra.cartwrigh@cyber@10.0.17.3:`
+### CA
+ * provisioning VPN clients
+   + go to /etc/pki/CA, make a directory `mkdir -p vpn/rw01`, then cd into it
+   + `openssl req -new -nodes -keyout re01.pem -out rw01.csr`
+    
 # Week 12 - Zeek
 _Coming Soon..._
 
